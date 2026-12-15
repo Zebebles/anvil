@@ -20,6 +20,7 @@ __all__ = [
     'DynamoDBStreamStartingPosition',
     'DynamoDBStreamViewType',
     'HttpApiMethod',
+    'InstanceArchitecture',
     'KinesisConsumerStartingPosition',
     'LambdaArchitecture',
     'LambdaLogRetention',
@@ -335,6 +336,18 @@ class HttpApiMethod(_builtins.str, Enum):
     ANY = "ANY"
     """
     Matches all HTTP methods. Maps to the $default route key.
+    """
+
+
+@pulumi.type_token("anvil:aws:InstanceArchitecture")
+class InstanceArchitecture(_builtins.str, Enum):
+    ARM64 = "arm64"
+    """
+    Graviton. Cheaper per vCPU. Default.
+    """
+    X86_64 = "x86_64"
+    """
+    Intel/AMD.
     """
 
 

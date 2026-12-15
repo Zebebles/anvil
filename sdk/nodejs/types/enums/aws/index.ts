@@ -316,6 +316,19 @@ export const HttpApiMethod = {
  */
 export type HttpApiMethod = (typeof HttpApiMethod)[keyof typeof HttpApiMethod];
 
+export const InstanceArchitecture = {
+    /**
+     * Graviton. Cheaper per vCPU. Default.
+     */
+    Arm64: "arm64",
+    /**
+     * Intel/AMD.
+     */
+    X86_64: "x86_64",
+} as const;
+
+export type InstanceArchitecture = (typeof InstanceArchitecture)[keyof typeof InstanceArchitecture];
+
 export const KinesisConsumerStartingPosition = {
     /**
      * Every record still in the stream, so a consumer that builds state (search index, replica, read model) misses nothing from before it existed. Default.

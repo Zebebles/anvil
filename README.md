@@ -234,14 +234,14 @@ Every component behaves identically across all three SDKs.
 
 | Category   | Components                                             |
 | ---------- | ------------------------------------------------------ |
-| Compute    | Lambda                                                 |
-| Storage    | Bucket                                                 |
+| Compute    | Lambda, Instance                                       |
+| Storage    | Bucket, Repository                                     |
 | Database   | DynamoDB, DSQL, DSQLConnect                            |
 | Networking | Vpc, VpcEndpoint                                       |
 | Messaging  | Queue, EventBus, KinesisStream                         |
 | API & Auth | HttpApi, CognitoUserPool, CognitoAuth, OAuthAuthorizer |
 | Hosting    | SvelteKitSite                                          |
-| Security   | Waf, ComplianceScanner                                 |
+| Security   | Waf, ComplianceScanner, Role                           |
 
 **GCP** (early): StorageBucket, Function
 

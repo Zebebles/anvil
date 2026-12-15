@@ -133,9 +133,30 @@ anvil.grant_endpoint_access(fn, secrets_endpoint,
 
 It opens the same security group rules as a resource grant. With `actions` and `resources`, it also adds an IAM statement limited to the endpoint with `aws:SourceVpce`. Every action must belong to the endpoint's service. Leave both out to open the network only, when the IAM permissions come from elsewhere.
 
+### Instances and roles
+
+An EC2 `Instance` and a standalone IAM `Role` receive grants the same way a Lambda does. The instance gets its own role with no permissions, and its security group never has inbound rules:
+
+```python
+images = anvil.aws.Repository("images")
+worker = anvil.aws.Instance("worker",
+    vpc={**net, "has_nat": True},
+    ssm=True,  # connect with SSM Session Manager, no SSH
+)
+images.grant_pull(worker)
+
+ci = anvil.aws.Role("ci",
+    trust={"principals": ["arn:aws:iam::123456789012:role/deployer"]},
+)
+images.grant_push(ci)
+worker.grant_start_stop(ci)
+```
+
+`grant_pull`, `grant_push` and `grant_start_stop` scope every action to the one repository or instance, except `ecr:GetAuthorizationToken` and `ec2:DescribeInstances`, which AWS only accepts on `"*"`. A `Role`'s own `statements` reject wildcard actions and resources unless the statement has a `justification`.
+
 ### Allowing all outbound (opt-in)
 
-Every security group Anvil creates (Lambda, VPC endpoint, DSQL endpoint) starts with no outbound rules: outbound is only what grants, `cidrs` and `hasNat` open. To put back AWS's default rule (all traffic to 0.0.0.0/0), opt in for the whole app or per resource. A resource's own setting wins, and `anvil preview` warns for every group it applies to. The VPC's default security group always stays locked.
+Every security group Anvil creates (Lambda, EC2 instance, VPC endpoint, DSQL endpoint) starts with no outbound rules: outbound is only what grants, `cidrs` and `hasNat` open. To put back AWS's default rule (all traffic to 0.0.0.0/0), opt in for the whole app or per resource. A resource's own setting wins, and `anvil preview` warns for every group it applies to. The VPC's default security group always stays locked.
 
 ```python
 anvil.App(
@@ -153,7 +174,7 @@ anvil.aws.Lambda("payments",
 )
 ```
 
-`VpcEndpoint` takes `allow_all_outbound` directly, and `DSQL` takes it in `vpc`.
+`VpcEndpoint` takes `allow_all_outbound` directly, and `DSQL` and `Instance` take it in `vpc`.
 
 ## SvelteKit deployment
 

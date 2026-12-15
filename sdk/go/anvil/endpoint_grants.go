@@ -92,6 +92,44 @@ func SvelteKitSiteTarget(name string, site *anvilaws.SvelteKitSite) GrantTarget 
 	return &svelteKitSiteTarget{name: name, site: site}
 }
 
+type instanceTarget struct {
+	name string
+	inst *anvilaws.Instance
+}
+
+func (t *instanceTarget) GrantName() string                         { return t.name }
+func (t *instanceTarget) GrantRoleArn() pulumi.StringOutput         { return t.inst.RoleArn }
+func (t *instanceTarget) GrantSecurityGroupId() pulumi.StringOutput { return t.inst.SecurityGroupId }
+
+// InstanceTarget makes an Anvil EC2 Instance a grant target: the grant
+// attaches to its instance role. Pass the same name you constructed it with;
+// it names the IAM policy and SG rules. An instance is always in a VPC, so it
+// can take grants through a VPC endpoint.
+//
+//	inst, _ := anvilaws.NewInstance(ctx, "standby", &anvilaws.InstanceArgs{...})
+//	target := anvil.InstanceTarget("standby", inst)
+func InstanceTarget(name string, inst *anvilaws.Instance) NetworkGrantTarget {
+	return &instanceTarget{name: name, inst: inst}
+}
+
+type roleTarget struct {
+	name string
+	role *anvilaws.Role
+}
+
+func (t *roleTarget) GrantName() string                 { return t.name }
+func (t *roleTarget) GrantRoleArn() pulumi.StringOutput { return t.role.Arn }
+
+// RoleTarget makes an Anvil Role a grant target. Pass the same name you
+// constructed it with; it names the IAM policy. A role has no network
+// interfaces, so it can't take grants through a VPC endpoint.
+//
+//	worker, _ := anvilaws.NewRole(ctx, "worker", &anvilaws.RoleArgs{...})
+//	target := anvil.RoleTarget("worker", worker)
+func RoleTarget(name string, role *anvilaws.Role) GrantTarget {
+	return &roleTarget{name: name, role: role}
+}
+
 // GrantEndpoint is a VPC endpoint a grant routes through. Build it with Endpoint.
 type GrantEndpoint struct {
 	// Name is the endpoint's logical name; it names the SG rules.

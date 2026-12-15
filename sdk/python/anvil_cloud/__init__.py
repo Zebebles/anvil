@@ -39,12 +39,15 @@ _utilities.register(
    "anvil:aws:DynamoDB": "DynamoDB",
    "anvil:aws:EventBus": "EventBus",
    "anvil:aws:HttpApi": "HttpApi",
+   "anvil:aws:Instance": "Instance",
    "anvil:aws:KinesisStream": "KinesisStream",
    "anvil:aws:Lambda": "Lambda",
    "anvil:aws:OAuthAuthorizer": "OAuthAuthorizer",
    "anvil:aws:OrgAccount": "OrgAccount",
    "anvil:aws:OrgImportedAccount": "OrgImportedAccount",
    "anvil:aws:Queue": "Queue",
+   "anvil:aws:Repository": "Repository",
+   "anvil:aws:Role": "Role",
    "anvil:aws:SvelteKitSite": "SvelteKitSite",
    "anvil:aws:Vpc": "Vpc",
    "anvil:aws:VpcEndpoint": "VpcEndpoint",
@@ -85,6 +88,9 @@ from .aws import queue_grants  # noqa: F401
 from .aws import event_bus_grants  # noqa: F401
 from .aws import dynamo_db_grants  # noqa: F401
 from .aws import kinesis_stream_grants  # noqa: F401
+from .aws import repository_grants  # noqa: F401
+from .aws import instance_grants  # noqa: F401
 from .aws import web_function_grants  # noqa: F401
 from .aws import svelte_kit_site_grants  # noqa: F401
+from .aws import role_grants  # noqa: F401
 from .aws import dsql_grants  # noqa: F401

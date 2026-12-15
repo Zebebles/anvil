@@ -10,3 +10,9 @@ export {
 export { WEBFUNCTION_GRANT_TARGET_CONFIG } from './webfunction-config';
 export { SVELTEKITSITE_GRANT_TARGET_CONFIG } from './sveltekitsite-config';
 export { DSQL_GRANT_CONFIG, DSQL_CUSTOM_GRANT_CONFIG } from './dsql-config';
+export { REPOSITORY_GRANT_CONFIG } from './repository-config';
+export {
+  INSTANCE_GRANT_CONFIG,
+  INSTANCE_GRANT_TARGET_CONFIG,
+} from './instance-config';
+export { ROLE_GRANT_TARGET_CONFIG } from './role-config';

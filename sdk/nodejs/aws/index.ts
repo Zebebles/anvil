@@ -50,6 +50,11 @@ export type HttpApi = import("./httpApi").HttpApi;
 export const HttpApi: typeof import("./httpApi").HttpApi = null as any;
 utilities.lazyLoad(exports, ["HttpApi"], () => require("./httpApi"));
 
+export { InstanceArgs } from "./instance";
+export type Instance = import("./instance").Instance;
+export const Instance: typeof import("./instance").Instance = null as any;
+utilities.lazyLoad(exports, ["Instance"], () => require("./instance"));
+
 export { KinesisStreamArgs } from "./kinesisStream";
 export type KinesisStream = import("./kinesisStream").KinesisStream;
 export const KinesisStream: typeof import("./kinesisStream").KinesisStream = null as any;
@@ -79,6 +84,16 @@ export { QueueArgs } from "./queue";
 export type Queue = import("./queue").Queue;
 export const Queue: typeof import("./queue").Queue = null as any;
 utilities.lazyLoad(exports, ["Queue"], () => require("./queue"));
+
+export { RepositoryArgs } from "./repository";
+export type Repository = import("./repository").Repository;
+export const Repository: typeof import("./repository").Repository = null as any;
+utilities.lazyLoad(exports, ["Repository"], () => require("./repository"));
+
+export { RoleArgs } from "./role";
+export type Role = import("./role").Role;
+export const Role: typeof import("./role").Role = null as any;
+utilities.lazyLoad(exports, ["Role"], () => require("./role"));
 
 export { SvelteKitSiteArgs } from "./svelteKitSite";
 export type SvelteKitSite = import("./svelteKitSite").SvelteKitSite;
@@ -131,6 +146,8 @@ const _module = {
                 return new EventBus(name, <any>undefined, { urn })
             case "anvil:aws:HttpApi":
                 return new HttpApi(name, <any>undefined, { urn })
+            case "anvil:aws:Instance":
+                return new Instance(name, <any>undefined, { urn })
             case "anvil:aws:KinesisStream":
                 return new KinesisStream(name, <any>undefined, { urn })
             case "anvil:aws:Lambda":
@@ -143,6 +160,10 @@ const _module = {
                 return new OrgImportedAccount(name, <any>undefined, { urn })
             case "anvil:aws:Queue":
                 return new Queue(name, <any>undefined, { urn })
+            case "anvil:aws:Repository":
+                return new Repository(name, <any>undefined, { urn })
+            case "anvil:aws:Role":
+                return new Role(name, <any>undefined, { urn })
             case "anvil:aws:SvelteKitSite":
                 return new SvelteKitSite(name, <any>undefined, { urn })
             case "anvil:aws:Vpc":

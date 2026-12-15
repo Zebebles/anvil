@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EventBus{}
 	case "anvil:aws:HttpApi":
 		r = &HttpApi{}
+	case "anvil:aws:Instance":
+		r = &Instance{}
 	case "anvil:aws:KinesisStream":
 		r = &KinesisStream{}
 	case "anvil:aws:Lambda":
@@ -51,6 +53,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OrgImportedAccount{}
 	case "anvil:aws:Queue":
 		r = &Queue{}
+	case "anvil:aws:Repository":
+		r = &Repository{}
+	case "anvil:aws:Role":
+		r = &Role{}
 	case "anvil:aws:SvelteKitSite":
 		r = &SvelteKitSite{}
 	case "anvil:aws:Vpc":

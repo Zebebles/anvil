@@ -12,6 +12,9 @@ import (
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/cognito"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/dsql"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/dynamodb"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ecr"
+	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/kinesis"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/lambda"
 	"github.com/pulumi/pulumi-aws/sdk/v7/go/aws/s3"
@@ -11894,6 +11897,1397 @@ func (o HttpApiThrottlingPtrOutput) RateLimit() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type InstanceHatchArgs struct {
+	Instance          *InstanceOverrides               `pulumi:"instance"`
+	NetworkInterfaces *NetworkInterfaceAttachmentHatch `pulumi:"networkInterfaces"`
+}
+
+// InstanceHatchArgsInput is an input type that accepts InstanceHatchArgsArgs and InstanceHatchArgsOutput values.
+// You can construct a concrete instance of `InstanceHatchArgsInput` via:
+//
+//	InstanceHatchArgsArgs{...}
+type InstanceHatchArgsInput interface {
+	pulumi.Input
+
+	ToInstanceHatchArgsOutput() InstanceHatchArgsOutput
+	ToInstanceHatchArgsOutputWithContext(context.Context) InstanceHatchArgsOutput
+}
+
+type InstanceHatchArgsArgs struct {
+	Instance          InstanceOverridesPtrInput               `pulumi:"instance"`
+	NetworkInterfaces NetworkInterfaceAttachmentHatchPtrInput `pulumi:"networkInterfaces"`
+}
+
+func (InstanceHatchArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceHatchArgs)(nil)).Elem()
+}
+
+func (i InstanceHatchArgsArgs) ToInstanceHatchArgsOutput() InstanceHatchArgsOutput {
+	return i.ToInstanceHatchArgsOutputWithContext(context.Background())
+}
+
+func (i InstanceHatchArgsArgs) ToInstanceHatchArgsOutputWithContext(ctx context.Context) InstanceHatchArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceHatchArgsOutput)
+}
+
+func (i InstanceHatchArgsArgs) ToInstanceHatchArgsPtrOutput() InstanceHatchArgsPtrOutput {
+	return i.ToInstanceHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i InstanceHatchArgsArgs) ToInstanceHatchArgsPtrOutputWithContext(ctx context.Context) InstanceHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceHatchArgsOutput).ToInstanceHatchArgsPtrOutputWithContext(ctx)
+}
+
+// InstanceHatchArgsPtrInput is an input type that accepts InstanceHatchArgsArgs, InstanceHatchArgsPtr and InstanceHatchArgsPtrOutput values.
+// You can construct a concrete instance of `InstanceHatchArgsPtrInput` via:
+//
+//	        InstanceHatchArgsArgs{...}
+//
+//	or:
+//
+//	        nil
+type InstanceHatchArgsPtrInput interface {
+	pulumi.Input
+
+	ToInstanceHatchArgsPtrOutput() InstanceHatchArgsPtrOutput
+	ToInstanceHatchArgsPtrOutputWithContext(context.Context) InstanceHatchArgsPtrOutput
+}
+
+type instanceHatchArgsPtrType InstanceHatchArgsArgs
+
+func InstanceHatchArgsPtr(v *InstanceHatchArgsArgs) InstanceHatchArgsPtrInput {
+	return (*instanceHatchArgsPtrType)(v)
+}
+
+func (*instanceHatchArgsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceHatchArgs)(nil)).Elem()
+}
+
+func (i *instanceHatchArgsPtrType) ToInstanceHatchArgsPtrOutput() InstanceHatchArgsPtrOutput {
+	return i.ToInstanceHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i *instanceHatchArgsPtrType) ToInstanceHatchArgsPtrOutputWithContext(ctx context.Context) InstanceHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceHatchArgsPtrOutput)
+}
+
+type InstanceHatchArgsOutput struct{ *pulumi.OutputState }
+
+func (InstanceHatchArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceHatchArgs)(nil)).Elem()
+}
+
+func (o InstanceHatchArgsOutput) ToInstanceHatchArgsOutput() InstanceHatchArgsOutput {
+	return o
+}
+
+func (o InstanceHatchArgsOutput) ToInstanceHatchArgsOutputWithContext(ctx context.Context) InstanceHatchArgsOutput {
+	return o
+}
+
+func (o InstanceHatchArgsOutput) ToInstanceHatchArgsPtrOutput() InstanceHatchArgsPtrOutput {
+	return o.ToInstanceHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceHatchArgsOutput) ToInstanceHatchArgsPtrOutputWithContext(ctx context.Context) InstanceHatchArgsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceHatchArgs) *InstanceHatchArgs {
+		return &v
+	}).(InstanceHatchArgsPtrOutput)
+}
+
+func (o InstanceHatchArgsOutput) Instance() InstanceOverridesPtrOutput {
+	return o.ApplyT(func(v InstanceHatchArgs) *InstanceOverrides { return v.Instance }).(InstanceOverridesPtrOutput)
+}
+
+func (o InstanceHatchArgsOutput) NetworkInterfaces() NetworkInterfaceAttachmentHatchPtrOutput {
+	return o.ApplyT(func(v InstanceHatchArgs) *NetworkInterfaceAttachmentHatch { return v.NetworkInterfaces }).(NetworkInterfaceAttachmentHatchPtrOutput)
+}
+
+type InstanceHatchArgsPtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceHatchArgsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceHatchArgs)(nil)).Elem()
+}
+
+func (o InstanceHatchArgsPtrOutput) ToInstanceHatchArgsPtrOutput() InstanceHatchArgsPtrOutput {
+	return o
+}
+
+func (o InstanceHatchArgsPtrOutput) ToInstanceHatchArgsPtrOutputWithContext(ctx context.Context) InstanceHatchArgsPtrOutput {
+	return o
+}
+
+func (o InstanceHatchArgsPtrOutput) Elem() InstanceHatchArgsOutput {
+	return o.ApplyT(func(v *InstanceHatchArgs) InstanceHatchArgs {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceHatchArgs
+		return ret
+	}).(InstanceHatchArgsOutput)
+}
+
+func (o InstanceHatchArgsPtrOutput) Instance() InstanceOverridesPtrOutput {
+	return o.ApplyT(func(v *InstanceHatchArgs) *InstanceOverrides {
+		if v == nil {
+			return nil
+		}
+		return v.Instance
+	}).(InstanceOverridesPtrOutput)
+}
+
+func (o InstanceHatchArgsPtrOutput) NetworkInterfaces() NetworkInterfaceAttachmentHatchPtrOutput {
+	return o.ApplyT(func(v *InstanceHatchArgs) *NetworkInterfaceAttachmentHatch {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaces
+	}).(NetworkInterfaceAttachmentHatchPtrOutput)
+}
+
+type InstanceOverrides struct {
+	// AMI to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifes an AMI. If an AMI is specified in the Launch Template, setting <span pulumi-lang-nodejs="`ami`" pulumi-lang-dotnet="`Ami`" pulumi-lang-go="`ami`" pulumi-lang-python="`ami`" pulumi-lang-yaml="`ami`" pulumi-lang-java="`ami`">`ami`</span> will override the AMI specified in the Launch Template.
+	Ami *string `pulumi:"ami"`
+	// Whether to associate a public IP address with an instance in a VPC.
+	AssociatePublicIpAddress *bool `pulumi:"associatePublicIpAddress"`
+	// AZ to start the instance in.
+	AvailabilityZone *string `pulumi:"availabilityZone"`
+	// Describes an instance's Capacity Reservation targeting option. See Capacity Reservation Specification below for more details.
+	CapacityReservationSpecification *ec2.InstanceCapacityReservationSpecification `pulumi:"capacityReservationSpecification"`
+	// The CPU options for the instance. See CPU Options below for more details.
+	CpuOptions *ec2.InstanceCpuOptions `pulumi:"cpuOptions"`
+	// Configuration block for customizing the credit specification of the instance. See Credit Specification below for more details. This provider will only perform drift detection of its value when present in a configuration. Removing this configuration on existing instances will only stop managing it. It will not change the configuration back to the default for the instance type.
+	CreditSpecification *ec2.InstanceCreditSpecification `pulumi:"creditSpecification"`
+	// If true, enables [EC2 Instance Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html#Using_StopProtection).
+	DisableApiStop *bool `pulumi:"disableApiStop"`
+	// If true, enables [EC2 Instance Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingDisableAPITermination).
+	DisableApiTermination *bool `pulumi:"disableApiTermination"`
+	// One or more configuration blocks with additional EBS block devices to attach to the instance. Block device configurations only apply on resource creation. See Block Devices below for details on attributes and drift detection. When accessing this as an attribute reference, it is a set of objects.
+	EbsBlockDevices []ec2.InstanceEbsBlockDevice `pulumi:"ebsBlockDevices"`
+	// If true, the launched EC2 instance will be EBS-optimized. Note that if this is not set on an instance type that is optimized by default then this will show as disabled but if the instance type is optimized by default then there is no need to set this and there is no effect to disabling it. See the [EBS Optimized section](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) of the AWS User Guide for more information.
+	EbsOptimized *bool `pulumi:"ebsOptimized"`
+	// Whether to assign a primary IPv6 Global Unicast Address (GUA) to the instance when launched in a dual-stack or IPv6-only subnet. A primary IPv6 address ensures a consistent IPv6 address for the instance and is automatically assigned by AWS to the ENI. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains until the instance is terminated or the ENI is detached. Disabling <span pulumi-lang-nodejs="`enablePrimaryIpv6`" pulumi-lang-dotnet="`EnablePrimaryIpv6`" pulumi-lang-go="`enablePrimaryIpv6`" pulumi-lang-python="`enable_primary_ipv6`" pulumi-lang-yaml="`enablePrimaryIpv6`" pulumi-lang-java="`enablePrimaryIpv6`">`enable_primary_ipv6`</span> after it has been enabled forces recreation of the instance.
+	EnablePrimaryIpv6 *bool `pulumi:"enablePrimaryIpv6"`
+	// Enable Nitro Enclaves on launched instances. See Enclave Options below for more details.
+	EnclaveOptions *ec2.InstanceEnclaveOptions `pulumi:"enclaveOptions"`
+	// One or more configuration blocks to customize Ephemeral (also known as "Instance Store") volumes on the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a set of objects.
+	EphemeralBlockDevices []ec2.InstanceEphemeralBlockDevice `pulumi:"ephemeralBlockDevices"`
+	// Destroys instance even if <span pulumi-lang-nodejs="`disableApiTermination`" pulumi-lang-dotnet="`DisableApiTermination`" pulumi-lang-go="`disableApiTermination`" pulumi-lang-python="`disable_api_termination`" pulumi-lang-yaml="`disableApiTermination`" pulumi-lang-java="`disableApiTermination`">`disable_api_termination`</span> or <span pulumi-lang-nodejs="`disableApiStop`" pulumi-lang-dotnet="`DisableApiStop`" pulumi-lang-go="`disableApiStop`" pulumi-lang-python="`disable_api_stop`" pulumi-lang-yaml="`disableApiStop`" pulumi-lang-java="`disableApiStop`">`disable_api_stop`</span> is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>. Once this parameter is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the instance or destroying the instance, this flag will not work. Additionally when importing an instance, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
+	ForceDestroy *bool `pulumi:"forceDestroy"`
+	// If true, wait for password data to become available and retrieve it. Useful for getting the administrator password for instances running Microsoft Windows. The password data is exported to the <span pulumi-lang-nodejs="`passwordData`" pulumi-lang-dotnet="`PasswordData`" pulumi-lang-go="`passwordData`" pulumi-lang-python="`password_data`" pulumi-lang-yaml="`passwordData`" pulumi-lang-java="`passwordData`">`password_data`</span> attribute. See [GetPasswordData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetPasswordData.html) for more information.
+	GetPasswordData *bool `pulumi:"getPasswordData"`
+	// If true, the launched EC2 instance will support hibernation.
+	Hibernation *bool `pulumi:"hibernation"`
+	// ID of a dedicated host that the instance will be assigned to. Use when an instance is to be launched on a specific dedicated host.
+	HostId *string `pulumi:"hostId"`
+	// ARN of the host resource group in which to launch the instances. If you specify an ARN, omit the <span pulumi-lang-nodejs="`tenancy`" pulumi-lang-dotnet="`Tenancy`" pulumi-lang-go="`tenancy`" pulumi-lang-python="`tenancy`" pulumi-lang-yaml="`tenancy`" pulumi-lang-java="`tenancy`">`tenancy`</span> parameter or set it to <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+	HostResourceGroupArn *string `pulumi:"hostResourceGroupArn"`
+	// IAM Instance Profile to launch the instance with. Specified as the name of the Instance Profile. Ensure your credentials have the correct permission to assign the instance profile according to the [EC2 documentation](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-permissions), notably `iam:PassRole`.
+	IamInstanceProfile *string `pulumi:"iamInstanceProfile"`
+	// Shutdown behavior for the instance. Amazon defaults this to <span pulumi-lang-nodejs="`stop`" pulumi-lang-dotnet="`Stop`" pulumi-lang-go="`stop`" pulumi-lang-python="`stop`" pulumi-lang-yaml="`stop`" pulumi-lang-java="`stop`">`stop`</span> for EBS-backed instances and <span pulumi-lang-nodejs="`terminate`" pulumi-lang-dotnet="`Terminate`" pulumi-lang-go="`terminate`" pulumi-lang-python="`terminate`" pulumi-lang-yaml="`terminate`" pulumi-lang-java="`terminate`">`terminate`</span> for instance-store instances. Cannot be set on instance-store instances. See [Shutdown Behavior](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingInstanceInitiatedShutdownBehavior) for more information.
+	InstanceInitiatedShutdownBehavior *string `pulumi:"instanceInitiatedShutdownBehavior"`
+	// Describes the market (purchasing) option for the instances. See Market Options below for details on attributes.
+	InstanceMarketOptions *ec2.InstanceInstanceMarketOptions `pulumi:"instanceMarketOptions"`
+	// Instance type to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifies an instance type. If an instance type is specified in the Launch Template, setting <span pulumi-lang-nodejs="`instanceType`" pulumi-lang-dotnet="`InstanceType`" pulumi-lang-go="`instanceType`" pulumi-lang-python="`instance_type`" pulumi-lang-yaml="`instanceType`" pulumi-lang-java="`instanceType`">`instance_type`</span> will override the instance type specified in the Launch Template. Updates to this field will trigger a stop/start of the EC2 instance.
+	InstanceType *string `pulumi:"instanceType"`
+	// Number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.
+	Ipv6AddressCount *int `pulumi:"ipv6AddressCount"`
+	// Specify one or more IPv6 addresses from the range of the subnet to associate with the primary network interface
+	Ipv6Addresses []string `pulumi:"ipv6Addresses"`
+	// Key name of the Key Pair to use for the instance; which can be managed using the <span pulumi-lang-nodejs="`aws.ec2.KeyPair`" pulumi-lang-dotnet="`aws.ec2.KeyPair`" pulumi-lang-go="`ec2.KeyPair`" pulumi-lang-python="`ec2.KeyPair`" pulumi-lang-yaml="`aws.ec2.KeyPair`" pulumi-lang-java="`aws.ec2.KeyPair`">`aws.ec2.KeyPair`</span> resource.
+	KeyName *string `pulumi:"keyName"`
+	// Specifies a Launch Template to configure the instance. Parameters configured on this resource will override the corresponding parameters in the Launch Template. See Launch Template Specification below for more details.
+	LaunchTemplate *ec2.InstanceLaunchTemplate `pulumi:"launchTemplate"`
+	// Maintenance and recovery options for the instance. See Maintenance Options below for more details.
+	MaintenanceOptions *ec2.InstanceMaintenanceOptions `pulumi:"maintenanceOptions"`
+	// Customize the metadata options of the instance. See Metadata Options below for more details.
+	MetadataOptions *ec2.InstanceMetadataOptions `pulumi:"metadataOptions"`
+	// If true, the launched EC2 instance will have detailed monitoring enabled. (Available since v0.6.0)
+	Monitoring *bool `pulumi:"monitoring"`
+	// Placement Group to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroupId`" pulumi-lang-dotnet="`PlacementGroupId`" pulumi-lang-go="`placementGroupId`" pulumi-lang-python="`placement_group_id`" pulumi-lang-yaml="`placementGroupId`" pulumi-lang-java="`placementGroupId`">`placement_group_id`</span>.
+	PlacementGroup *string `pulumi:"placementGroup"`
+	// Placement Group ID to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroup`" pulumi-lang-dotnet="`PlacementGroup`" pulumi-lang-go="`placementGroup`" pulumi-lang-python="`placement_group`" pulumi-lang-yaml="`placementGroup`" pulumi-lang-java="`placementGroup`">`placement_group`</span>.
+	PlacementGroupId *string `pulumi:"placementGroupId"`
+	// Number of the partition the instance is in. Valid only if the <span pulumi-lang-nodejs="`aws.ec2.PlacementGroup`" pulumi-lang-dotnet="`aws.ec2.PlacementGroup`" pulumi-lang-go="`ec2.PlacementGroup`" pulumi-lang-python="`ec2.PlacementGroup`" pulumi-lang-yaml="`aws.ec2.PlacementGroup`" pulumi-lang-java="`aws.ec2.PlacementGroup`">`aws.ec2.PlacementGroup`</span> resource's <span pulumi-lang-nodejs="`strategy`" pulumi-lang-dotnet="`Strategy`" pulumi-lang-go="`strategy`" pulumi-lang-python="`strategy`" pulumi-lang-yaml="`strategy`" pulumi-lang-java="`strategy`">`strategy`</span> argument is set to `"partition"`.
+	PlacementPartitionNumber *int `pulumi:"placementPartitionNumber"`
+	// The primary network interface. See Primary Network Interface below.
+	PrimaryNetworkInterface *ec2.InstancePrimaryNetworkInterface `pulumi:"primaryNetworkInterface"`
+	// Options for the instance hostname. The default values are inherited from the subnet. See Private DNS Name Options below for more details.
+	PrivateDnsNameOptions *ec2.InstancePrivateDnsNameOptions `pulumi:"privateDnsNameOptions"`
+	// Private IP address to associate with the instance in a VPC.
+	PrivateIp *string `pulumi:"privateIp"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region *string `pulumi:"region"`
+	// Configuration block to customize details about the root block device of the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a list containing one object.
+	RootBlockDevice *ec2.InstanceRootBlockDevice `pulumi:"rootBlockDevice"`
+	// One or more secondary network interfaces to attach to the instance at launch time. See Secondary Network Interface below for more details.
+	SecondaryNetworkInterfaces []ec2.InstanceSecondaryNetworkInterface `pulumi:"secondaryNetworkInterfaces"`
+	// List of secondary private IPv4 addresses to assign to the instance's primary network interface (eth0) in a VPC. Can only be assigned to the primary network interface (eth0) attached at instance creation, not a pre-existing network interface i.e., referenced in a <span pulumi-lang-nodejs="`networkInterface`" pulumi-lang-dotnet="`NetworkInterface`" pulumi-lang-go="`networkInterface`" pulumi-lang-python="`network_interface`" pulumi-lang-yaml="`networkInterface`" pulumi-lang-java="`networkInterface`">`network_interface`</span> block. Refer to the [Elastic network interfaces documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI) to see the maximum number of private IP addresses allowed per instance type.
+	SecondaryPrivateIps []string `pulumi:"secondaryPrivateIps"`
+	// Controls if traffic is routed to the instance when the destination address does not match the instance. Used for NAT or VPNs. Defaults true.
+	SourceDestCheck *bool `pulumi:"sourceDestCheck"`
+	// VPC Subnet ID to launch in.
+	SubnetId *string `pulumi:"subnetId"`
+	// Map of tags to assign to the resource. Note that these tags apply to the instance and not block storage devices. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags map[string]string `pulumi:"tags"`
+	// Tenancy of the instance (if the instance is running in a VPC). An instance with a tenancy of <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span> runs on single-tenant hardware. The <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span> tenancy is not supported for the import-instance command. Valid values are <span pulumi-lang-nodejs="`default`" pulumi-lang-dotnet="`Default`" pulumi-lang-go="`default`" pulumi-lang-python="`default`" pulumi-lang-yaml="`default`" pulumi-lang-java="`default`">`default`</span>, <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span>, and <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+	Tenancy *string `pulumi:"tenancy"`
+	// User data to provide when launching the instance. Do not pass gzip-compressed data via this argument; see <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> instead. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+	UserData *string `pulumi:"userData"`
+	// Can be used instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> to pass base64-encoded binary data directly. Use this instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> whenever the value is not a valid UTF-8 string. For example, gzip-encoded user data must be base64-encoded and passed via this argument to avoid corruption. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+	UserDataBase64 *string `pulumi:"userDataBase64"`
+	// When used in combination with <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> or <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> will trigger a destroy and recreate of the EC2 instance when set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span> if not set.
+	UserDataReplaceOnChange *bool `pulumi:"userDataReplaceOnChange"`
+	// Map of tags to assign, at instance-creation time, to root and EBS volumes.
+	//
+	// > **NOTE:** Do not use <span pulumi-lang-nodejs="`volumeTags`" pulumi-lang-dotnet="`VolumeTags`" pulumi-lang-go="`volumeTags`" pulumi-lang-python="`volume_tags`" pulumi-lang-yaml="`volumeTags`" pulumi-lang-java="`volumeTags`">`volume_tags`</span> if you plan to manage block device tags outside the <span pulumi-lang-nodejs="`aws.ec2.Instance`" pulumi-lang-dotnet="`aws.ec2.Instance`" pulumi-lang-go="`ec2.Instance`" pulumi-lang-python="`ec2.Instance`" pulumi-lang-yaml="`aws.ec2.Instance`" pulumi-lang-java="`aws.ec2.Instance`">`aws.ec2.Instance`</span> configuration, such as using <span pulumi-lang-nodejs="`tags`" pulumi-lang-dotnet="`Tags`" pulumi-lang-go="`tags`" pulumi-lang-python="`tags`" pulumi-lang-yaml="`tags`" pulumi-lang-java="`tags`">`tags`</span> in an <span pulumi-lang-nodejs="`aws.ebs.Volume`" pulumi-lang-dotnet="`aws.ebs.Volume`" pulumi-lang-go="`ebs.Volume`" pulumi-lang-python="`ebs.Volume`" pulumi-lang-yaml="`aws.ebs.Volume`" pulumi-lang-java="`aws.ebs.Volume`">`aws.ebs.Volume`</span> resource attached via <span pulumi-lang-nodejs="`aws.ec2.VolumeAttachment`" pulumi-lang-dotnet="`aws.ec2.VolumeAttachment`" pulumi-lang-go="`ec2.VolumeAttachment`" pulumi-lang-python="`ec2.VolumeAttachment`" pulumi-lang-yaml="`aws.ec2.VolumeAttachment`" pulumi-lang-java="`aws.ec2.VolumeAttachment`">`aws.ec2.VolumeAttachment`</span>. Doing so will result in resource cycling and inconsistent behavior.
+	VolumeTags map[string]string `pulumi:"volumeTags"`
+	// List of security group IDs to associate with.
+	VpcSecurityGroupIds []string `pulumi:"vpcSecurityGroupIds"`
+}
+
+// InstanceOverridesInput is an input type that accepts InstanceOverridesArgs and InstanceOverridesOutput values.
+// You can construct a concrete instance of `InstanceOverridesInput` via:
+//
+//	InstanceOverridesArgs{...}
+type InstanceOverridesInput interface {
+	pulumi.Input
+
+	ToInstanceOverridesOutput() InstanceOverridesOutput
+	ToInstanceOverridesOutputWithContext(context.Context) InstanceOverridesOutput
+}
+
+type InstanceOverridesArgs struct {
+	// AMI to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifes an AMI. If an AMI is specified in the Launch Template, setting <span pulumi-lang-nodejs="`ami`" pulumi-lang-dotnet="`Ami`" pulumi-lang-go="`ami`" pulumi-lang-python="`ami`" pulumi-lang-yaml="`ami`" pulumi-lang-java="`ami`">`ami`</span> will override the AMI specified in the Launch Template.
+	Ami pulumi.StringPtrInput `pulumi:"ami"`
+	// Whether to associate a public IP address with an instance in a VPC.
+	AssociatePublicIpAddress pulumi.BoolPtrInput `pulumi:"associatePublicIpAddress"`
+	// AZ to start the instance in.
+	AvailabilityZone pulumi.StringPtrInput `pulumi:"availabilityZone"`
+	// Describes an instance's Capacity Reservation targeting option. See Capacity Reservation Specification below for more details.
+	CapacityReservationSpecification ec2.InstanceCapacityReservationSpecificationPtrInput `pulumi:"capacityReservationSpecification"`
+	// The CPU options for the instance. See CPU Options below for more details.
+	CpuOptions ec2.InstanceCpuOptionsPtrInput `pulumi:"cpuOptions"`
+	// Configuration block for customizing the credit specification of the instance. See Credit Specification below for more details. This provider will only perform drift detection of its value when present in a configuration. Removing this configuration on existing instances will only stop managing it. It will not change the configuration back to the default for the instance type.
+	CreditSpecification ec2.InstanceCreditSpecificationPtrInput `pulumi:"creditSpecification"`
+	// If true, enables [EC2 Instance Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html#Using_StopProtection).
+	DisableApiStop pulumi.BoolPtrInput `pulumi:"disableApiStop"`
+	// If true, enables [EC2 Instance Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingDisableAPITermination).
+	DisableApiTermination pulumi.BoolPtrInput `pulumi:"disableApiTermination"`
+	// One or more configuration blocks with additional EBS block devices to attach to the instance. Block device configurations only apply on resource creation. See Block Devices below for details on attributes and drift detection. When accessing this as an attribute reference, it is a set of objects.
+	EbsBlockDevices ec2.InstanceEbsBlockDeviceArrayInput `pulumi:"ebsBlockDevices"`
+	// If true, the launched EC2 instance will be EBS-optimized. Note that if this is not set on an instance type that is optimized by default then this will show as disabled but if the instance type is optimized by default then there is no need to set this and there is no effect to disabling it. See the [EBS Optimized section](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) of the AWS User Guide for more information.
+	EbsOptimized pulumi.BoolPtrInput `pulumi:"ebsOptimized"`
+	// Whether to assign a primary IPv6 Global Unicast Address (GUA) to the instance when launched in a dual-stack or IPv6-only subnet. A primary IPv6 address ensures a consistent IPv6 address for the instance and is automatically assigned by AWS to the ENI. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains until the instance is terminated or the ENI is detached. Disabling <span pulumi-lang-nodejs="`enablePrimaryIpv6`" pulumi-lang-dotnet="`EnablePrimaryIpv6`" pulumi-lang-go="`enablePrimaryIpv6`" pulumi-lang-python="`enable_primary_ipv6`" pulumi-lang-yaml="`enablePrimaryIpv6`" pulumi-lang-java="`enablePrimaryIpv6`">`enable_primary_ipv6`</span> after it has been enabled forces recreation of the instance.
+	EnablePrimaryIpv6 pulumi.BoolPtrInput `pulumi:"enablePrimaryIpv6"`
+	// Enable Nitro Enclaves on launched instances. See Enclave Options below for more details.
+	EnclaveOptions ec2.InstanceEnclaveOptionsPtrInput `pulumi:"enclaveOptions"`
+	// One or more configuration blocks to customize Ephemeral (also known as "Instance Store") volumes on the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a set of objects.
+	EphemeralBlockDevices ec2.InstanceEphemeralBlockDeviceArrayInput `pulumi:"ephemeralBlockDevices"`
+	// Destroys instance even if <span pulumi-lang-nodejs="`disableApiTermination`" pulumi-lang-dotnet="`DisableApiTermination`" pulumi-lang-go="`disableApiTermination`" pulumi-lang-python="`disable_api_termination`" pulumi-lang-yaml="`disableApiTermination`" pulumi-lang-java="`disableApiTermination`">`disable_api_termination`</span> or <span pulumi-lang-nodejs="`disableApiStop`" pulumi-lang-dotnet="`DisableApiStop`" pulumi-lang-go="`disableApiStop`" pulumi-lang-python="`disable_api_stop`" pulumi-lang-yaml="`disableApiStop`" pulumi-lang-java="`disableApiStop`">`disable_api_stop`</span> is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>. Once this parameter is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the instance or destroying the instance, this flag will not work. Additionally when importing an instance, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
+	ForceDestroy pulumi.BoolPtrInput `pulumi:"forceDestroy"`
+	// If true, wait for password data to become available and retrieve it. Useful for getting the administrator password for instances running Microsoft Windows. The password data is exported to the <span pulumi-lang-nodejs="`passwordData`" pulumi-lang-dotnet="`PasswordData`" pulumi-lang-go="`passwordData`" pulumi-lang-python="`password_data`" pulumi-lang-yaml="`passwordData`" pulumi-lang-java="`passwordData`">`password_data`</span> attribute. See [GetPasswordData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetPasswordData.html) for more information.
+	GetPasswordData pulumi.BoolPtrInput `pulumi:"getPasswordData"`
+	// If true, the launched EC2 instance will support hibernation.
+	Hibernation pulumi.BoolPtrInput `pulumi:"hibernation"`
+	// ID of a dedicated host that the instance will be assigned to. Use when an instance is to be launched on a specific dedicated host.
+	HostId pulumi.StringPtrInput `pulumi:"hostId"`
+	// ARN of the host resource group in which to launch the instances. If you specify an ARN, omit the <span pulumi-lang-nodejs="`tenancy`" pulumi-lang-dotnet="`Tenancy`" pulumi-lang-go="`tenancy`" pulumi-lang-python="`tenancy`" pulumi-lang-yaml="`tenancy`" pulumi-lang-java="`tenancy`">`tenancy`</span> parameter or set it to <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+	HostResourceGroupArn pulumi.StringPtrInput `pulumi:"hostResourceGroupArn"`
+	// IAM Instance Profile to launch the instance with. Specified as the name of the Instance Profile. Ensure your credentials have the correct permission to assign the instance profile according to the [EC2 documentation](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-permissions), notably `iam:PassRole`.
+	IamInstanceProfile pulumi.StringPtrInput `pulumi:"iamInstanceProfile"`
+	// Shutdown behavior for the instance. Amazon defaults this to <span pulumi-lang-nodejs="`stop`" pulumi-lang-dotnet="`Stop`" pulumi-lang-go="`stop`" pulumi-lang-python="`stop`" pulumi-lang-yaml="`stop`" pulumi-lang-java="`stop`">`stop`</span> for EBS-backed instances and <span pulumi-lang-nodejs="`terminate`" pulumi-lang-dotnet="`Terminate`" pulumi-lang-go="`terminate`" pulumi-lang-python="`terminate`" pulumi-lang-yaml="`terminate`" pulumi-lang-java="`terminate`">`terminate`</span> for instance-store instances. Cannot be set on instance-store instances. See [Shutdown Behavior](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingInstanceInitiatedShutdownBehavior) for more information.
+	InstanceInitiatedShutdownBehavior pulumi.StringPtrInput `pulumi:"instanceInitiatedShutdownBehavior"`
+	// Describes the market (purchasing) option for the instances. See Market Options below for details on attributes.
+	InstanceMarketOptions ec2.InstanceInstanceMarketOptionsPtrInput `pulumi:"instanceMarketOptions"`
+	// Instance type to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifies an instance type. If an instance type is specified in the Launch Template, setting <span pulumi-lang-nodejs="`instanceType`" pulumi-lang-dotnet="`InstanceType`" pulumi-lang-go="`instanceType`" pulumi-lang-python="`instance_type`" pulumi-lang-yaml="`instanceType`" pulumi-lang-java="`instanceType`">`instance_type`</span> will override the instance type specified in the Launch Template. Updates to this field will trigger a stop/start of the EC2 instance.
+	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
+	// Number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.
+	Ipv6AddressCount pulumi.IntPtrInput `pulumi:"ipv6AddressCount"`
+	// Specify one or more IPv6 addresses from the range of the subnet to associate with the primary network interface
+	Ipv6Addresses pulumi.StringArrayInput `pulumi:"ipv6Addresses"`
+	// Key name of the Key Pair to use for the instance; which can be managed using the <span pulumi-lang-nodejs="`aws.ec2.KeyPair`" pulumi-lang-dotnet="`aws.ec2.KeyPair`" pulumi-lang-go="`ec2.KeyPair`" pulumi-lang-python="`ec2.KeyPair`" pulumi-lang-yaml="`aws.ec2.KeyPair`" pulumi-lang-java="`aws.ec2.KeyPair`">`aws.ec2.KeyPair`</span> resource.
+	KeyName pulumi.StringPtrInput `pulumi:"keyName"`
+	// Specifies a Launch Template to configure the instance. Parameters configured on this resource will override the corresponding parameters in the Launch Template. See Launch Template Specification below for more details.
+	LaunchTemplate ec2.InstanceLaunchTemplatePtrInput `pulumi:"launchTemplate"`
+	// Maintenance and recovery options for the instance. See Maintenance Options below for more details.
+	MaintenanceOptions ec2.InstanceMaintenanceOptionsPtrInput `pulumi:"maintenanceOptions"`
+	// Customize the metadata options of the instance. See Metadata Options below for more details.
+	MetadataOptions ec2.InstanceMetadataOptionsPtrInput `pulumi:"metadataOptions"`
+	// If true, the launched EC2 instance will have detailed monitoring enabled. (Available since v0.6.0)
+	Monitoring pulumi.BoolPtrInput `pulumi:"monitoring"`
+	// Placement Group to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroupId`" pulumi-lang-dotnet="`PlacementGroupId`" pulumi-lang-go="`placementGroupId`" pulumi-lang-python="`placement_group_id`" pulumi-lang-yaml="`placementGroupId`" pulumi-lang-java="`placementGroupId`">`placement_group_id`</span>.
+	PlacementGroup pulumi.StringPtrInput `pulumi:"placementGroup"`
+	// Placement Group ID to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroup`" pulumi-lang-dotnet="`PlacementGroup`" pulumi-lang-go="`placementGroup`" pulumi-lang-python="`placement_group`" pulumi-lang-yaml="`placementGroup`" pulumi-lang-java="`placementGroup`">`placement_group`</span>.
+	PlacementGroupId pulumi.StringPtrInput `pulumi:"placementGroupId"`
+	// Number of the partition the instance is in. Valid only if the <span pulumi-lang-nodejs="`aws.ec2.PlacementGroup`" pulumi-lang-dotnet="`aws.ec2.PlacementGroup`" pulumi-lang-go="`ec2.PlacementGroup`" pulumi-lang-python="`ec2.PlacementGroup`" pulumi-lang-yaml="`aws.ec2.PlacementGroup`" pulumi-lang-java="`aws.ec2.PlacementGroup`">`aws.ec2.PlacementGroup`</span> resource's <span pulumi-lang-nodejs="`strategy`" pulumi-lang-dotnet="`Strategy`" pulumi-lang-go="`strategy`" pulumi-lang-python="`strategy`" pulumi-lang-yaml="`strategy`" pulumi-lang-java="`strategy`">`strategy`</span> argument is set to `"partition"`.
+	PlacementPartitionNumber pulumi.IntPtrInput `pulumi:"placementPartitionNumber"`
+	// The primary network interface. See Primary Network Interface below.
+	PrimaryNetworkInterface ec2.InstancePrimaryNetworkInterfacePtrInput `pulumi:"primaryNetworkInterface"`
+	// Options for the instance hostname. The default values are inherited from the subnet. See Private DNS Name Options below for more details.
+	PrivateDnsNameOptions ec2.InstancePrivateDnsNameOptionsPtrInput `pulumi:"privateDnsNameOptions"`
+	// Private IP address to associate with the instance in a VPC.
+	PrivateIp pulumi.StringPtrInput `pulumi:"privateIp"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region pulumi.StringPtrInput `pulumi:"region"`
+	// Configuration block to customize details about the root block device of the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a list containing one object.
+	RootBlockDevice ec2.InstanceRootBlockDevicePtrInput `pulumi:"rootBlockDevice"`
+	// One or more secondary network interfaces to attach to the instance at launch time. See Secondary Network Interface below for more details.
+	SecondaryNetworkInterfaces ec2.InstanceSecondaryNetworkInterfaceArrayInput `pulumi:"secondaryNetworkInterfaces"`
+	// List of secondary private IPv4 addresses to assign to the instance's primary network interface (eth0) in a VPC. Can only be assigned to the primary network interface (eth0) attached at instance creation, not a pre-existing network interface i.e., referenced in a <span pulumi-lang-nodejs="`networkInterface`" pulumi-lang-dotnet="`NetworkInterface`" pulumi-lang-go="`networkInterface`" pulumi-lang-python="`network_interface`" pulumi-lang-yaml="`networkInterface`" pulumi-lang-java="`networkInterface`">`network_interface`</span> block. Refer to the [Elastic network interfaces documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI) to see the maximum number of private IP addresses allowed per instance type.
+	SecondaryPrivateIps pulumi.StringArrayInput `pulumi:"secondaryPrivateIps"`
+	// Controls if traffic is routed to the instance when the destination address does not match the instance. Used for NAT or VPNs. Defaults true.
+	SourceDestCheck pulumi.BoolPtrInput `pulumi:"sourceDestCheck"`
+	// VPC Subnet ID to launch in.
+	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
+	// Map of tags to assign to the resource. Note that these tags apply to the instance and not block storage devices. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// Tenancy of the instance (if the instance is running in a VPC). An instance with a tenancy of <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span> runs on single-tenant hardware. The <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span> tenancy is not supported for the import-instance command. Valid values are <span pulumi-lang-nodejs="`default`" pulumi-lang-dotnet="`Default`" pulumi-lang-go="`default`" pulumi-lang-python="`default`" pulumi-lang-yaml="`default`" pulumi-lang-java="`default`">`default`</span>, <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span>, and <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+	Tenancy pulumi.StringPtrInput `pulumi:"tenancy"`
+	// User data to provide when launching the instance. Do not pass gzip-compressed data via this argument; see <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> instead. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+	UserData pulumi.StringPtrInput `pulumi:"userData"`
+	// Can be used instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> to pass base64-encoded binary data directly. Use this instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> whenever the value is not a valid UTF-8 string. For example, gzip-encoded user data must be base64-encoded and passed via this argument to avoid corruption. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+	UserDataBase64 pulumi.StringPtrInput `pulumi:"userDataBase64"`
+	// When used in combination with <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> or <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> will trigger a destroy and recreate of the EC2 instance when set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span> if not set.
+	UserDataReplaceOnChange pulumi.BoolPtrInput `pulumi:"userDataReplaceOnChange"`
+	// Map of tags to assign, at instance-creation time, to root and EBS volumes.
+	//
+	// > **NOTE:** Do not use <span pulumi-lang-nodejs="`volumeTags`" pulumi-lang-dotnet="`VolumeTags`" pulumi-lang-go="`volumeTags`" pulumi-lang-python="`volume_tags`" pulumi-lang-yaml="`volumeTags`" pulumi-lang-java="`volumeTags`">`volume_tags`</span> if you plan to manage block device tags outside the <span pulumi-lang-nodejs="`aws.ec2.Instance`" pulumi-lang-dotnet="`aws.ec2.Instance`" pulumi-lang-go="`ec2.Instance`" pulumi-lang-python="`ec2.Instance`" pulumi-lang-yaml="`aws.ec2.Instance`" pulumi-lang-java="`aws.ec2.Instance`">`aws.ec2.Instance`</span> configuration, such as using <span pulumi-lang-nodejs="`tags`" pulumi-lang-dotnet="`Tags`" pulumi-lang-go="`tags`" pulumi-lang-python="`tags`" pulumi-lang-yaml="`tags`" pulumi-lang-java="`tags`">`tags`</span> in an <span pulumi-lang-nodejs="`aws.ebs.Volume`" pulumi-lang-dotnet="`aws.ebs.Volume`" pulumi-lang-go="`ebs.Volume`" pulumi-lang-python="`ebs.Volume`" pulumi-lang-yaml="`aws.ebs.Volume`" pulumi-lang-java="`aws.ebs.Volume`">`aws.ebs.Volume`</span> resource attached via <span pulumi-lang-nodejs="`aws.ec2.VolumeAttachment`" pulumi-lang-dotnet="`aws.ec2.VolumeAttachment`" pulumi-lang-go="`ec2.VolumeAttachment`" pulumi-lang-python="`ec2.VolumeAttachment`" pulumi-lang-yaml="`aws.ec2.VolumeAttachment`" pulumi-lang-java="`aws.ec2.VolumeAttachment`">`aws.ec2.VolumeAttachment`</span>. Doing so will result in resource cycling and inconsistent behavior.
+	VolumeTags pulumi.StringMapInput `pulumi:"volumeTags"`
+	// List of security group IDs to associate with.
+	VpcSecurityGroupIds pulumi.StringArrayInput `pulumi:"vpcSecurityGroupIds"`
+}
+
+func (InstanceOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOverrides)(nil)).Elem()
+}
+
+func (i InstanceOverridesArgs) ToInstanceOverridesOutput() InstanceOverridesOutput {
+	return i.ToInstanceOverridesOutputWithContext(context.Background())
+}
+
+func (i InstanceOverridesArgs) ToInstanceOverridesOutputWithContext(ctx context.Context) InstanceOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceOverridesOutput)
+}
+
+func (i InstanceOverridesArgs) ToInstanceOverridesPtrOutput() InstanceOverridesPtrOutput {
+	return i.ToInstanceOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i InstanceOverridesArgs) ToInstanceOverridesPtrOutputWithContext(ctx context.Context) InstanceOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceOverridesOutput).ToInstanceOverridesPtrOutputWithContext(ctx)
+}
+
+// InstanceOverridesPtrInput is an input type that accepts InstanceOverridesArgs, InstanceOverridesPtr and InstanceOverridesPtrOutput values.
+// You can construct a concrete instance of `InstanceOverridesPtrInput` via:
+//
+//	        InstanceOverridesArgs{...}
+//
+//	or:
+//
+//	        nil
+type InstanceOverridesPtrInput interface {
+	pulumi.Input
+
+	ToInstanceOverridesPtrOutput() InstanceOverridesPtrOutput
+	ToInstanceOverridesPtrOutputWithContext(context.Context) InstanceOverridesPtrOutput
+}
+
+type instanceOverridesPtrType InstanceOverridesArgs
+
+func InstanceOverridesPtr(v *InstanceOverridesArgs) InstanceOverridesPtrInput {
+	return (*instanceOverridesPtrType)(v)
+}
+
+func (*instanceOverridesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceOverrides)(nil)).Elem()
+}
+
+func (i *instanceOverridesPtrType) ToInstanceOverridesPtrOutput() InstanceOverridesPtrOutput {
+	return i.ToInstanceOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i *instanceOverridesPtrType) ToInstanceOverridesPtrOutputWithContext(ctx context.Context) InstanceOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceOverridesPtrOutput)
+}
+
+type InstanceOverridesOutput struct{ *pulumi.OutputState }
+
+func (InstanceOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOverrides)(nil)).Elem()
+}
+
+func (o InstanceOverridesOutput) ToInstanceOverridesOutput() InstanceOverridesOutput {
+	return o
+}
+
+func (o InstanceOverridesOutput) ToInstanceOverridesOutputWithContext(ctx context.Context) InstanceOverridesOutput {
+	return o
+}
+
+func (o InstanceOverridesOutput) ToInstanceOverridesPtrOutput() InstanceOverridesPtrOutput {
+	return o.ToInstanceOverridesPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceOverridesOutput) ToInstanceOverridesPtrOutputWithContext(ctx context.Context) InstanceOverridesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceOverrides) *InstanceOverrides {
+		return &v
+	}).(InstanceOverridesPtrOutput)
+}
+
+// AMI to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifes an AMI. If an AMI is specified in the Launch Template, setting <span pulumi-lang-nodejs="`ami`" pulumi-lang-dotnet="`Ami`" pulumi-lang-go="`ami`" pulumi-lang-python="`ami`" pulumi-lang-yaml="`ami`" pulumi-lang-java="`ami`">`ami`</span> will override the AMI specified in the Launch Template.
+func (o InstanceOverridesOutput) Ami() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.Ami }).(pulumi.StringPtrOutput)
+}
+
+// Whether to associate a public IP address with an instance in a VPC.
+func (o InstanceOverridesOutput) AssociatePublicIpAddress() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.AssociatePublicIpAddress }).(pulumi.BoolPtrOutput)
+}
+
+// AZ to start the instance in.
+func (o InstanceOverridesOutput) AvailabilityZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
+}
+
+// Describes an instance's Capacity Reservation targeting option. See Capacity Reservation Specification below for more details.
+func (o InstanceOverridesOutput) CapacityReservationSpecification() ec2.InstanceCapacityReservationSpecificationPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceCapacityReservationSpecification {
+		return v.CapacityReservationSpecification
+	}).(ec2.InstanceCapacityReservationSpecificationPtrOutput)
+}
+
+// The CPU options for the instance. See CPU Options below for more details.
+func (o InstanceOverridesOutput) CpuOptions() ec2.InstanceCpuOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceCpuOptions { return v.CpuOptions }).(ec2.InstanceCpuOptionsPtrOutput)
+}
+
+// Configuration block for customizing the credit specification of the instance. See Credit Specification below for more details. This provider will only perform drift detection of its value when present in a configuration. Removing this configuration on existing instances will only stop managing it. It will not change the configuration back to the default for the instance type.
+func (o InstanceOverridesOutput) CreditSpecification() ec2.InstanceCreditSpecificationPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceCreditSpecification { return v.CreditSpecification }).(ec2.InstanceCreditSpecificationPtrOutput)
+}
+
+// If true, enables [EC2 Instance Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html#Using_StopProtection).
+func (o InstanceOverridesOutput) DisableApiStop() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.DisableApiStop }).(pulumi.BoolPtrOutput)
+}
+
+// If true, enables [EC2 Instance Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingDisableAPITermination).
+func (o InstanceOverridesOutput) DisableApiTermination() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.DisableApiTermination }).(pulumi.BoolPtrOutput)
+}
+
+// One or more configuration blocks with additional EBS block devices to attach to the instance. Block device configurations only apply on resource creation. See Block Devices below for details on attributes and drift detection. When accessing this as an attribute reference, it is a set of objects.
+func (o InstanceOverridesOutput) EbsBlockDevices() ec2.InstanceEbsBlockDeviceArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []ec2.InstanceEbsBlockDevice { return v.EbsBlockDevices }).(ec2.InstanceEbsBlockDeviceArrayOutput)
+}
+
+// If true, the launched EC2 instance will be EBS-optimized. Note that if this is not set on an instance type that is optimized by default then this will show as disabled but if the instance type is optimized by default then there is no need to set this and there is no effect to disabling it. See the [EBS Optimized section](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) of the AWS User Guide for more information.
+func (o InstanceOverridesOutput) EbsOptimized() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.EbsOptimized }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to assign a primary IPv6 Global Unicast Address (GUA) to the instance when launched in a dual-stack or IPv6-only subnet. A primary IPv6 address ensures a consistent IPv6 address for the instance and is automatically assigned by AWS to the ENI. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains until the instance is terminated or the ENI is detached. Disabling <span pulumi-lang-nodejs="`enablePrimaryIpv6`" pulumi-lang-dotnet="`EnablePrimaryIpv6`" pulumi-lang-go="`enablePrimaryIpv6`" pulumi-lang-python="`enable_primary_ipv6`" pulumi-lang-yaml="`enablePrimaryIpv6`" pulumi-lang-java="`enablePrimaryIpv6`">`enable_primary_ipv6`</span> after it has been enabled forces recreation of the instance.
+func (o InstanceOverridesOutput) EnablePrimaryIpv6() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.EnablePrimaryIpv6 }).(pulumi.BoolPtrOutput)
+}
+
+// Enable Nitro Enclaves on launched instances. See Enclave Options below for more details.
+func (o InstanceOverridesOutput) EnclaveOptions() ec2.InstanceEnclaveOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceEnclaveOptions { return v.EnclaveOptions }).(ec2.InstanceEnclaveOptionsPtrOutput)
+}
+
+// One or more configuration blocks to customize Ephemeral (also known as "Instance Store") volumes on the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a set of objects.
+func (o InstanceOverridesOutput) EphemeralBlockDevices() ec2.InstanceEphemeralBlockDeviceArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []ec2.InstanceEphemeralBlockDevice { return v.EphemeralBlockDevices }).(ec2.InstanceEphemeralBlockDeviceArrayOutput)
+}
+
+// Destroys instance even if <span pulumi-lang-nodejs="`disableApiTermination`" pulumi-lang-dotnet="`DisableApiTermination`" pulumi-lang-go="`disableApiTermination`" pulumi-lang-python="`disable_api_termination`" pulumi-lang-yaml="`disableApiTermination`" pulumi-lang-java="`disableApiTermination`">`disable_api_termination`</span> or <span pulumi-lang-nodejs="`disableApiStop`" pulumi-lang-dotnet="`DisableApiStop`" pulumi-lang-go="`disableApiStop`" pulumi-lang-python="`disable_api_stop`" pulumi-lang-yaml="`disableApiStop`" pulumi-lang-java="`disableApiStop`">`disable_api_stop`</span> is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>. Once this parameter is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the instance or destroying the instance, this flag will not work. Additionally when importing an instance, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
+func (o InstanceOverridesOutput) ForceDestroy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.ForceDestroy }).(pulumi.BoolPtrOutput)
+}
+
+// If true, wait for password data to become available and retrieve it. Useful for getting the administrator password for instances running Microsoft Windows. The password data is exported to the <span pulumi-lang-nodejs="`passwordData`" pulumi-lang-dotnet="`PasswordData`" pulumi-lang-go="`passwordData`" pulumi-lang-python="`password_data`" pulumi-lang-yaml="`passwordData`" pulumi-lang-java="`passwordData`">`password_data`</span> attribute. See [GetPasswordData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetPasswordData.html) for more information.
+func (o InstanceOverridesOutput) GetPasswordData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.GetPasswordData }).(pulumi.BoolPtrOutput)
+}
+
+// If true, the launched EC2 instance will support hibernation.
+func (o InstanceOverridesOutput) Hibernation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.Hibernation }).(pulumi.BoolPtrOutput)
+}
+
+// ID of a dedicated host that the instance will be assigned to. Use when an instance is to be launched on a specific dedicated host.
+func (o InstanceOverridesOutput) HostId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.HostId }).(pulumi.StringPtrOutput)
+}
+
+// ARN of the host resource group in which to launch the instances. If you specify an ARN, omit the <span pulumi-lang-nodejs="`tenancy`" pulumi-lang-dotnet="`Tenancy`" pulumi-lang-go="`tenancy`" pulumi-lang-python="`tenancy`" pulumi-lang-yaml="`tenancy`" pulumi-lang-java="`tenancy`">`tenancy`</span> parameter or set it to <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+func (o InstanceOverridesOutput) HostResourceGroupArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.HostResourceGroupArn }).(pulumi.StringPtrOutput)
+}
+
+// IAM Instance Profile to launch the instance with. Specified as the name of the Instance Profile. Ensure your credentials have the correct permission to assign the instance profile according to the [EC2 documentation](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-permissions), notably `iam:PassRole`.
+func (o InstanceOverridesOutput) IamInstanceProfile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.IamInstanceProfile }).(pulumi.StringPtrOutput)
+}
+
+// Shutdown behavior for the instance. Amazon defaults this to <span pulumi-lang-nodejs="`stop`" pulumi-lang-dotnet="`Stop`" pulumi-lang-go="`stop`" pulumi-lang-python="`stop`" pulumi-lang-yaml="`stop`" pulumi-lang-java="`stop`">`stop`</span> for EBS-backed instances and <span pulumi-lang-nodejs="`terminate`" pulumi-lang-dotnet="`Terminate`" pulumi-lang-go="`terminate`" pulumi-lang-python="`terminate`" pulumi-lang-yaml="`terminate`" pulumi-lang-java="`terminate`">`terminate`</span> for instance-store instances. Cannot be set on instance-store instances. See [Shutdown Behavior](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingInstanceInitiatedShutdownBehavior) for more information.
+func (o InstanceOverridesOutput) InstanceInitiatedShutdownBehavior() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.InstanceInitiatedShutdownBehavior }).(pulumi.StringPtrOutput)
+}
+
+// Describes the market (purchasing) option for the instances. See Market Options below for details on attributes.
+func (o InstanceOverridesOutput) InstanceMarketOptions() ec2.InstanceInstanceMarketOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceInstanceMarketOptions { return v.InstanceMarketOptions }).(ec2.InstanceInstanceMarketOptionsPtrOutput)
+}
+
+// Instance type to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifies an instance type. If an instance type is specified in the Launch Template, setting <span pulumi-lang-nodejs="`instanceType`" pulumi-lang-dotnet="`InstanceType`" pulumi-lang-go="`instanceType`" pulumi-lang-python="`instance_type`" pulumi-lang-yaml="`instanceType`" pulumi-lang-java="`instanceType`">`instance_type`</span> will override the instance type specified in the Launch Template. Updates to this field will trigger a stop/start of the EC2 instance.
+func (o InstanceOverridesOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
+}
+
+// Number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.
+func (o InstanceOverridesOutput) Ipv6AddressCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *int { return v.Ipv6AddressCount }).(pulumi.IntPtrOutput)
+}
+
+// Specify one or more IPv6 addresses from the range of the subnet to associate with the primary network interface
+func (o InstanceOverridesOutput) Ipv6Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []string { return v.Ipv6Addresses }).(pulumi.StringArrayOutput)
+}
+
+// Key name of the Key Pair to use for the instance; which can be managed using the <span pulumi-lang-nodejs="`aws.ec2.KeyPair`" pulumi-lang-dotnet="`aws.ec2.KeyPair`" pulumi-lang-go="`ec2.KeyPair`" pulumi-lang-python="`ec2.KeyPair`" pulumi-lang-yaml="`aws.ec2.KeyPair`" pulumi-lang-java="`aws.ec2.KeyPair`">`aws.ec2.KeyPair`</span> resource.
+func (o InstanceOverridesOutput) KeyName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.KeyName }).(pulumi.StringPtrOutput)
+}
+
+// Specifies a Launch Template to configure the instance. Parameters configured on this resource will override the corresponding parameters in the Launch Template. See Launch Template Specification below for more details.
+func (o InstanceOverridesOutput) LaunchTemplate() ec2.InstanceLaunchTemplatePtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceLaunchTemplate { return v.LaunchTemplate }).(ec2.InstanceLaunchTemplatePtrOutput)
+}
+
+// Maintenance and recovery options for the instance. See Maintenance Options below for more details.
+func (o InstanceOverridesOutput) MaintenanceOptions() ec2.InstanceMaintenanceOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceMaintenanceOptions { return v.MaintenanceOptions }).(ec2.InstanceMaintenanceOptionsPtrOutput)
+}
+
+// Customize the metadata options of the instance. See Metadata Options below for more details.
+func (o InstanceOverridesOutput) MetadataOptions() ec2.InstanceMetadataOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceMetadataOptions { return v.MetadataOptions }).(ec2.InstanceMetadataOptionsPtrOutput)
+}
+
+// If true, the launched EC2 instance will have detailed monitoring enabled. (Available since v0.6.0)
+func (o InstanceOverridesOutput) Monitoring() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.Monitoring }).(pulumi.BoolPtrOutput)
+}
+
+// Placement Group to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroupId`" pulumi-lang-dotnet="`PlacementGroupId`" pulumi-lang-go="`placementGroupId`" pulumi-lang-python="`placement_group_id`" pulumi-lang-yaml="`placementGroupId`" pulumi-lang-java="`placementGroupId`">`placement_group_id`</span>.
+func (o InstanceOverridesOutput) PlacementGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.PlacementGroup }).(pulumi.StringPtrOutput)
+}
+
+// Placement Group ID to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroup`" pulumi-lang-dotnet="`PlacementGroup`" pulumi-lang-go="`placementGroup`" pulumi-lang-python="`placement_group`" pulumi-lang-yaml="`placementGroup`" pulumi-lang-java="`placementGroup`">`placement_group`</span>.
+func (o InstanceOverridesOutput) PlacementGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.PlacementGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Number of the partition the instance is in. Valid only if the <span pulumi-lang-nodejs="`aws.ec2.PlacementGroup`" pulumi-lang-dotnet="`aws.ec2.PlacementGroup`" pulumi-lang-go="`ec2.PlacementGroup`" pulumi-lang-python="`ec2.PlacementGroup`" pulumi-lang-yaml="`aws.ec2.PlacementGroup`" pulumi-lang-java="`aws.ec2.PlacementGroup`">`aws.ec2.PlacementGroup`</span> resource's <span pulumi-lang-nodejs="`strategy`" pulumi-lang-dotnet="`Strategy`" pulumi-lang-go="`strategy`" pulumi-lang-python="`strategy`" pulumi-lang-yaml="`strategy`" pulumi-lang-java="`strategy`">`strategy`</span> argument is set to `"partition"`.
+func (o InstanceOverridesOutput) PlacementPartitionNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *int { return v.PlacementPartitionNumber }).(pulumi.IntPtrOutput)
+}
+
+// The primary network interface. See Primary Network Interface below.
+func (o InstanceOverridesOutput) PrimaryNetworkInterface() ec2.InstancePrimaryNetworkInterfacePtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstancePrimaryNetworkInterface { return v.PrimaryNetworkInterface }).(ec2.InstancePrimaryNetworkInterfacePtrOutput)
+}
+
+// Options for the instance hostname. The default values are inherited from the subnet. See Private DNS Name Options below for more details.
+func (o InstanceOverridesOutput) PrivateDnsNameOptions() ec2.InstancePrivateDnsNameOptionsPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstancePrivateDnsNameOptions { return v.PrivateDnsNameOptions }).(ec2.InstancePrivateDnsNameOptionsPtrOutput)
+}
+
+// Private IP address to associate with the instance in a VPC.
+func (o InstanceOverridesOutput) PrivateIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.PrivateIp }).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o InstanceOverridesOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// Configuration block to customize details about the root block device of the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a list containing one object.
+func (o InstanceOverridesOutput) RootBlockDevice() ec2.InstanceRootBlockDevicePtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *ec2.InstanceRootBlockDevice { return v.RootBlockDevice }).(ec2.InstanceRootBlockDevicePtrOutput)
+}
+
+// One or more secondary network interfaces to attach to the instance at launch time. See Secondary Network Interface below for more details.
+func (o InstanceOverridesOutput) SecondaryNetworkInterfaces() ec2.InstanceSecondaryNetworkInterfaceArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []ec2.InstanceSecondaryNetworkInterface { return v.SecondaryNetworkInterfaces }).(ec2.InstanceSecondaryNetworkInterfaceArrayOutput)
+}
+
+// List of secondary private IPv4 addresses to assign to the instance's primary network interface (eth0) in a VPC. Can only be assigned to the primary network interface (eth0) attached at instance creation, not a pre-existing network interface i.e., referenced in a <span pulumi-lang-nodejs="`networkInterface`" pulumi-lang-dotnet="`NetworkInterface`" pulumi-lang-go="`networkInterface`" pulumi-lang-python="`network_interface`" pulumi-lang-yaml="`networkInterface`" pulumi-lang-java="`networkInterface`">`network_interface`</span> block. Refer to the [Elastic network interfaces documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI) to see the maximum number of private IP addresses allowed per instance type.
+func (o InstanceOverridesOutput) SecondaryPrivateIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []string { return v.SecondaryPrivateIps }).(pulumi.StringArrayOutput)
+}
+
+// Controls if traffic is routed to the instance when the destination address does not match the instance. Used for NAT or VPNs. Defaults true.
+func (o InstanceOverridesOutput) SourceDestCheck() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.SourceDestCheck }).(pulumi.BoolPtrOutput)
+}
+
+// VPC Subnet ID to launch in.
+func (o InstanceOverridesOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
+}
+
+// Map of tags to assign to the resource. Note that these tags apply to the instance and not block storage devices. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o InstanceOverridesOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v InstanceOverrides) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// Tenancy of the instance (if the instance is running in a VPC). An instance with a tenancy of <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span> runs on single-tenant hardware. The <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span> tenancy is not supported for the import-instance command. Valid values are <span pulumi-lang-nodejs="`default`" pulumi-lang-dotnet="`Default`" pulumi-lang-go="`default`" pulumi-lang-python="`default`" pulumi-lang-yaml="`default`" pulumi-lang-java="`default`">`default`</span>, <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span>, and <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+func (o InstanceOverridesOutput) Tenancy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.Tenancy }).(pulumi.StringPtrOutput)
+}
+
+// User data to provide when launching the instance. Do not pass gzip-compressed data via this argument; see <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> instead. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+func (o InstanceOverridesOutput) UserData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.UserData }).(pulumi.StringPtrOutput)
+}
+
+// Can be used instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> to pass base64-encoded binary data directly. Use this instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> whenever the value is not a valid UTF-8 string. For example, gzip-encoded user data must be base64-encoded and passed via this argument to avoid corruption. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+func (o InstanceOverridesOutput) UserDataBase64() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *string { return v.UserDataBase64 }).(pulumi.StringPtrOutput)
+}
+
+// When used in combination with <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> or <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> will trigger a destroy and recreate of the EC2 instance when set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span> if not set.
+func (o InstanceOverridesOutput) UserDataReplaceOnChange() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceOverrides) *bool { return v.UserDataReplaceOnChange }).(pulumi.BoolPtrOutput)
+}
+
+// Map of tags to assign, at instance-creation time, to root and EBS volumes.
+//
+// > **NOTE:** Do not use <span pulumi-lang-nodejs="`volumeTags`" pulumi-lang-dotnet="`VolumeTags`" pulumi-lang-go="`volumeTags`" pulumi-lang-python="`volume_tags`" pulumi-lang-yaml="`volumeTags`" pulumi-lang-java="`volumeTags`">`volume_tags`</span> if you plan to manage block device tags outside the <span pulumi-lang-nodejs="`aws.ec2.Instance`" pulumi-lang-dotnet="`aws.ec2.Instance`" pulumi-lang-go="`ec2.Instance`" pulumi-lang-python="`ec2.Instance`" pulumi-lang-yaml="`aws.ec2.Instance`" pulumi-lang-java="`aws.ec2.Instance`">`aws.ec2.Instance`</span> configuration, such as using <span pulumi-lang-nodejs="`tags`" pulumi-lang-dotnet="`Tags`" pulumi-lang-go="`tags`" pulumi-lang-python="`tags`" pulumi-lang-yaml="`tags`" pulumi-lang-java="`tags`">`tags`</span> in an <span pulumi-lang-nodejs="`aws.ebs.Volume`" pulumi-lang-dotnet="`aws.ebs.Volume`" pulumi-lang-go="`ebs.Volume`" pulumi-lang-python="`ebs.Volume`" pulumi-lang-yaml="`aws.ebs.Volume`" pulumi-lang-java="`aws.ebs.Volume`">`aws.ebs.Volume`</span> resource attached via <span pulumi-lang-nodejs="`aws.ec2.VolumeAttachment`" pulumi-lang-dotnet="`aws.ec2.VolumeAttachment`" pulumi-lang-go="`ec2.VolumeAttachment`" pulumi-lang-python="`ec2.VolumeAttachment`" pulumi-lang-yaml="`aws.ec2.VolumeAttachment`" pulumi-lang-java="`aws.ec2.VolumeAttachment`">`aws.ec2.VolumeAttachment`</span>. Doing so will result in resource cycling and inconsistent behavior.
+func (o InstanceOverridesOutput) VolumeTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v InstanceOverrides) map[string]string { return v.VolumeTags }).(pulumi.StringMapOutput)
+}
+
+// List of security group IDs to associate with.
+func (o InstanceOverridesOutput) VpcSecurityGroupIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceOverrides) []string { return v.VpcSecurityGroupIds }).(pulumi.StringArrayOutput)
+}
+
+type InstanceOverridesPtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceOverridesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceOverrides)(nil)).Elem()
+}
+
+func (o InstanceOverridesPtrOutput) ToInstanceOverridesPtrOutput() InstanceOverridesPtrOutput {
+	return o
+}
+
+func (o InstanceOverridesPtrOutput) ToInstanceOverridesPtrOutputWithContext(ctx context.Context) InstanceOverridesPtrOutput {
+	return o
+}
+
+func (o InstanceOverridesPtrOutput) Elem() InstanceOverridesOutput {
+	return o.ApplyT(func(v *InstanceOverrides) InstanceOverrides {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceOverrides
+		return ret
+	}).(InstanceOverridesOutput)
+}
+
+// AMI to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifes an AMI. If an AMI is specified in the Launch Template, setting <span pulumi-lang-nodejs="`ami`" pulumi-lang-dotnet="`Ami`" pulumi-lang-go="`ami`" pulumi-lang-python="`ami`" pulumi-lang-yaml="`ami`" pulumi-lang-java="`ami`">`ami`</span> will override the AMI specified in the Launch Template.
+func (o InstanceOverridesPtrOutput) Ami() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Ami
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to associate a public IP address with an instance in a VPC.
+func (o InstanceOverridesPtrOutput) AssociatePublicIpAddress() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AssociatePublicIpAddress
+	}).(pulumi.BoolPtrOutput)
+}
+
+// AZ to start the instance in.
+func (o InstanceOverridesPtrOutput) AvailabilityZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AvailabilityZone
+	}).(pulumi.StringPtrOutput)
+}
+
+// Describes an instance's Capacity Reservation targeting option. See Capacity Reservation Specification below for more details.
+func (o InstanceOverridesPtrOutput) CapacityReservationSpecification() ec2.InstanceCapacityReservationSpecificationPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceCapacityReservationSpecification {
+		if v == nil {
+			return nil
+		}
+		return v.CapacityReservationSpecification
+	}).(ec2.InstanceCapacityReservationSpecificationPtrOutput)
+}
+
+// The CPU options for the instance. See CPU Options below for more details.
+func (o InstanceOverridesPtrOutput) CpuOptions() ec2.InstanceCpuOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceCpuOptions {
+		if v == nil {
+			return nil
+		}
+		return v.CpuOptions
+	}).(ec2.InstanceCpuOptionsPtrOutput)
+}
+
+// Configuration block for customizing the credit specification of the instance. See Credit Specification below for more details. This provider will only perform drift detection of its value when present in a configuration. Removing this configuration on existing instances will only stop managing it. It will not change the configuration back to the default for the instance type.
+func (o InstanceOverridesPtrOutput) CreditSpecification() ec2.InstanceCreditSpecificationPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceCreditSpecification {
+		if v == nil {
+			return nil
+		}
+		return v.CreditSpecification
+	}).(ec2.InstanceCreditSpecificationPtrOutput)
+}
+
+// If true, enables [EC2 Instance Stop Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html#Using_StopProtection).
+func (o InstanceOverridesPtrOutput) DisableApiStop() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableApiStop
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If true, enables [EC2 Instance Termination Protection](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingDisableAPITermination).
+func (o InstanceOverridesPtrOutput) DisableApiTermination() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableApiTermination
+	}).(pulumi.BoolPtrOutput)
+}
+
+// One or more configuration blocks with additional EBS block devices to attach to the instance. Block device configurations only apply on resource creation. See Block Devices below for details on attributes and drift detection. When accessing this as an attribute reference, it is a set of objects.
+func (o InstanceOverridesPtrOutput) EbsBlockDevices() ec2.InstanceEbsBlockDeviceArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []ec2.InstanceEbsBlockDevice {
+		if v == nil {
+			return nil
+		}
+		return v.EbsBlockDevices
+	}).(ec2.InstanceEbsBlockDeviceArrayOutput)
+}
+
+// If true, the launched EC2 instance will be EBS-optimized. Note that if this is not set on an instance type that is optimized by default then this will show as disabled but if the instance type is optimized by default then there is no need to set this and there is no effect to disabling it. See the [EBS Optimized section](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) of the AWS User Guide for more information.
+func (o InstanceOverridesPtrOutput) EbsOptimized() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EbsOptimized
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to assign a primary IPv6 Global Unicast Address (GUA) to the instance when launched in a dual-stack or IPv6-only subnet. A primary IPv6 address ensures a consistent IPv6 address for the instance and is automatically assigned by AWS to the ENI. Once enabled, the first IPv6 GUA becomes the primary IPv6 address and cannot be disabled. The primary IPv6 address remains until the instance is terminated or the ENI is detached. Disabling <span pulumi-lang-nodejs="`enablePrimaryIpv6`" pulumi-lang-dotnet="`EnablePrimaryIpv6`" pulumi-lang-go="`enablePrimaryIpv6`" pulumi-lang-python="`enable_primary_ipv6`" pulumi-lang-yaml="`enablePrimaryIpv6`" pulumi-lang-java="`enablePrimaryIpv6`">`enable_primary_ipv6`</span> after it has been enabled forces recreation of the instance.
+func (o InstanceOverridesPtrOutput) EnablePrimaryIpv6() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnablePrimaryIpv6
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Enable Nitro Enclaves on launched instances. See Enclave Options below for more details.
+func (o InstanceOverridesPtrOutput) EnclaveOptions() ec2.InstanceEnclaveOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceEnclaveOptions {
+		if v == nil {
+			return nil
+		}
+		return v.EnclaveOptions
+	}).(ec2.InstanceEnclaveOptionsPtrOutput)
+}
+
+// One or more configuration blocks to customize Ephemeral (also known as "Instance Store") volumes on the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a set of objects.
+func (o InstanceOverridesPtrOutput) EphemeralBlockDevices() ec2.InstanceEphemeralBlockDeviceArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []ec2.InstanceEphemeralBlockDevice {
+		if v == nil {
+			return nil
+		}
+		return v.EphemeralBlockDevices
+	}).(ec2.InstanceEphemeralBlockDeviceArrayOutput)
+}
+
+// Destroys instance even if <span pulumi-lang-nodejs="`disableApiTermination`" pulumi-lang-dotnet="`DisableApiTermination`" pulumi-lang-go="`disableApiTermination`" pulumi-lang-python="`disable_api_termination`" pulumi-lang-yaml="`disableApiTermination`" pulumi-lang-java="`disableApiTermination`">`disable_api_termination`</span> or <span pulumi-lang-nodejs="`disableApiStop`" pulumi-lang-dotnet="`DisableApiStop`" pulumi-lang-go="`disableApiStop`" pulumi-lang-python="`disable_api_stop`" pulumi-lang-yaml="`disableApiStop`" pulumi-lang-java="`disableApiStop`">`disable_api_stop`</span> is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>. Once this parameter is set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the instance or destroying the instance, this flag will not work. Additionally when importing an instance, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
+func (o InstanceOverridesPtrOutput) ForceDestroy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ForceDestroy
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If true, wait for password data to become available and retrieve it. Useful for getting the administrator password for instances running Microsoft Windows. The password data is exported to the <span pulumi-lang-nodejs="`passwordData`" pulumi-lang-dotnet="`PasswordData`" pulumi-lang-go="`passwordData`" pulumi-lang-python="`password_data`" pulumi-lang-yaml="`passwordData`" pulumi-lang-java="`passwordData`">`password_data`</span> attribute. See [GetPasswordData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetPasswordData.html) for more information.
+func (o InstanceOverridesPtrOutput) GetPasswordData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.GetPasswordData
+	}).(pulumi.BoolPtrOutput)
+}
+
+// If true, the launched EC2 instance will support hibernation.
+func (o InstanceOverridesPtrOutput) Hibernation() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Hibernation
+	}).(pulumi.BoolPtrOutput)
+}
+
+// ID of a dedicated host that the instance will be assigned to. Use when an instance is to be launched on a specific dedicated host.
+func (o InstanceOverridesPtrOutput) HostId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HostId
+	}).(pulumi.StringPtrOutput)
+}
+
+// ARN of the host resource group in which to launch the instances. If you specify an ARN, omit the <span pulumi-lang-nodejs="`tenancy`" pulumi-lang-dotnet="`Tenancy`" pulumi-lang-go="`tenancy`" pulumi-lang-python="`tenancy`" pulumi-lang-yaml="`tenancy`" pulumi-lang-java="`tenancy`">`tenancy`</span> parameter or set it to <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+func (o InstanceOverridesPtrOutput) HostResourceGroupArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HostResourceGroupArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// IAM Instance Profile to launch the instance with. Specified as the name of the Instance Profile. Ensure your credentials have the correct permission to assign the instance profile according to the [EC2 documentation](http://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html#roles-usingrole-ec2instance-permissions), notably `iam:PassRole`.
+func (o InstanceOverridesPtrOutput) IamInstanceProfile() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IamInstanceProfile
+	}).(pulumi.StringPtrOutput)
+}
+
+// Shutdown behavior for the instance. Amazon defaults this to <span pulumi-lang-nodejs="`stop`" pulumi-lang-dotnet="`Stop`" pulumi-lang-go="`stop`" pulumi-lang-python="`stop`" pulumi-lang-yaml="`stop`" pulumi-lang-java="`stop`">`stop`</span> for EBS-backed instances and <span pulumi-lang-nodejs="`terminate`" pulumi-lang-dotnet="`Terminate`" pulumi-lang-go="`terminate`" pulumi-lang-python="`terminate`" pulumi-lang-yaml="`terminate`" pulumi-lang-java="`terminate`">`terminate`</span> for instance-store instances. Cannot be set on instance-store instances. See [Shutdown Behavior](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#Using_ChangingInstanceInitiatedShutdownBehavior) for more information.
+func (o InstanceOverridesPtrOutput) InstanceInitiatedShutdownBehavior() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceInitiatedShutdownBehavior
+	}).(pulumi.StringPtrOutput)
+}
+
+// Describes the market (purchasing) option for the instances. See Market Options below for details on attributes.
+func (o InstanceOverridesPtrOutput) InstanceMarketOptions() ec2.InstanceInstanceMarketOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceInstanceMarketOptions {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceMarketOptions
+	}).(ec2.InstanceInstanceMarketOptionsPtrOutput)
+}
+
+// Instance type to use for the instance. Required unless <span pulumi-lang-nodejs="`launchTemplate`" pulumi-lang-dotnet="`LaunchTemplate`" pulumi-lang-go="`launchTemplate`" pulumi-lang-python="`launch_template`" pulumi-lang-yaml="`launchTemplate`" pulumi-lang-java="`launchTemplate`">`launch_template`</span> is specified and the Launch Template specifies an instance type. If an instance type is specified in the Launch Template, setting <span pulumi-lang-nodejs="`instanceType`" pulumi-lang-dotnet="`InstanceType`" pulumi-lang-go="`instanceType`" pulumi-lang-python="`instance_type`" pulumi-lang-yaml="`instanceType`" pulumi-lang-java="`instanceType`">`instance_type`</span> will override the instance type specified in the Launch Template. Updates to this field will trigger a stop/start of the EC2 instance.
+func (o InstanceOverridesPtrOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet.
+func (o InstanceOverridesPtrOutput) Ipv6AddressCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Ipv6AddressCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Specify one or more IPv6 addresses from the range of the subnet to associate with the primary network interface
+func (o InstanceOverridesPtrOutput) Ipv6Addresses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Ipv6Addresses
+	}).(pulumi.StringArrayOutput)
+}
+
+// Key name of the Key Pair to use for the instance; which can be managed using the <span pulumi-lang-nodejs="`aws.ec2.KeyPair`" pulumi-lang-dotnet="`aws.ec2.KeyPair`" pulumi-lang-go="`ec2.KeyPair`" pulumi-lang-python="`ec2.KeyPair`" pulumi-lang-yaml="`aws.ec2.KeyPair`" pulumi-lang-java="`aws.ec2.KeyPair`">`aws.ec2.KeyPair`</span> resource.
+func (o InstanceOverridesPtrOutput) KeyName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies a Launch Template to configure the instance. Parameters configured on this resource will override the corresponding parameters in the Launch Template. See Launch Template Specification below for more details.
+func (o InstanceOverridesPtrOutput) LaunchTemplate() ec2.InstanceLaunchTemplatePtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceLaunchTemplate {
+		if v == nil {
+			return nil
+		}
+		return v.LaunchTemplate
+	}).(ec2.InstanceLaunchTemplatePtrOutput)
+}
+
+// Maintenance and recovery options for the instance. See Maintenance Options below for more details.
+func (o InstanceOverridesPtrOutput) MaintenanceOptions() ec2.InstanceMaintenanceOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceMaintenanceOptions {
+		if v == nil {
+			return nil
+		}
+		return v.MaintenanceOptions
+	}).(ec2.InstanceMaintenanceOptionsPtrOutput)
+}
+
+// Customize the metadata options of the instance. See Metadata Options below for more details.
+func (o InstanceOverridesPtrOutput) MetadataOptions() ec2.InstanceMetadataOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceMetadataOptions {
+		if v == nil {
+			return nil
+		}
+		return v.MetadataOptions
+	}).(ec2.InstanceMetadataOptionsPtrOutput)
+}
+
+// If true, the launched EC2 instance will have detailed monitoring enabled. (Available since v0.6.0)
+func (o InstanceOverridesPtrOutput) Monitoring() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Monitoring
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Placement Group to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroupId`" pulumi-lang-dotnet="`PlacementGroupId`" pulumi-lang-go="`placementGroupId`" pulumi-lang-python="`placement_group_id`" pulumi-lang-yaml="`placementGroupId`" pulumi-lang-java="`placementGroupId`">`placement_group_id`</span>.
+func (o InstanceOverridesPtrOutput) PlacementGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PlacementGroup
+	}).(pulumi.StringPtrOutput)
+}
+
+// Placement Group ID to start the instance in. Conflicts with <span pulumi-lang-nodejs="`placementGroup`" pulumi-lang-dotnet="`PlacementGroup`" pulumi-lang-go="`placementGroup`" pulumi-lang-python="`placement_group`" pulumi-lang-yaml="`placementGroup`" pulumi-lang-java="`placementGroup`">`placement_group`</span>.
+func (o InstanceOverridesPtrOutput) PlacementGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PlacementGroupId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Number of the partition the instance is in. Valid only if the <span pulumi-lang-nodejs="`aws.ec2.PlacementGroup`" pulumi-lang-dotnet="`aws.ec2.PlacementGroup`" pulumi-lang-go="`ec2.PlacementGroup`" pulumi-lang-python="`ec2.PlacementGroup`" pulumi-lang-yaml="`aws.ec2.PlacementGroup`" pulumi-lang-java="`aws.ec2.PlacementGroup`">`aws.ec2.PlacementGroup`</span> resource's <span pulumi-lang-nodejs="`strategy`" pulumi-lang-dotnet="`Strategy`" pulumi-lang-go="`strategy`" pulumi-lang-python="`strategy`" pulumi-lang-yaml="`strategy`" pulumi-lang-java="`strategy`">`strategy`</span> argument is set to `"partition"`.
+func (o InstanceOverridesPtrOutput) PlacementPartitionNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PlacementPartitionNumber
+	}).(pulumi.IntPtrOutput)
+}
+
+// The primary network interface. See Primary Network Interface below.
+func (o InstanceOverridesPtrOutput) PrimaryNetworkInterface() ec2.InstancePrimaryNetworkInterfacePtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstancePrimaryNetworkInterface {
+		if v == nil {
+			return nil
+		}
+		return v.PrimaryNetworkInterface
+	}).(ec2.InstancePrimaryNetworkInterfacePtrOutput)
+}
+
+// Options for the instance hostname. The default values are inherited from the subnet. See Private DNS Name Options below for more details.
+func (o InstanceOverridesPtrOutput) PrivateDnsNameOptions() ec2.InstancePrivateDnsNameOptionsPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstancePrivateDnsNameOptions {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateDnsNameOptions
+	}).(ec2.InstancePrivateDnsNameOptionsPtrOutput)
+}
+
+// Private IP address to associate with the instance in a VPC.
+func (o InstanceOverridesPtrOutput) PrivateIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PrivateIp
+	}).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o InstanceOverridesPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration block to customize details about the root block device of the instance. See Block Devices below for details. When accessing this as an attribute reference, it is a list containing one object.
+func (o InstanceOverridesPtrOutput) RootBlockDevice() ec2.InstanceRootBlockDevicePtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *ec2.InstanceRootBlockDevice {
+		if v == nil {
+			return nil
+		}
+		return v.RootBlockDevice
+	}).(ec2.InstanceRootBlockDevicePtrOutput)
+}
+
+// One or more secondary network interfaces to attach to the instance at launch time. See Secondary Network Interface below for more details.
+func (o InstanceOverridesPtrOutput) SecondaryNetworkInterfaces() ec2.InstanceSecondaryNetworkInterfaceArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []ec2.InstanceSecondaryNetworkInterface {
+		if v == nil {
+			return nil
+		}
+		return v.SecondaryNetworkInterfaces
+	}).(ec2.InstanceSecondaryNetworkInterfaceArrayOutput)
+}
+
+// List of secondary private IPv4 addresses to assign to the instance's primary network interface (eth0) in a VPC. Can only be assigned to the primary network interface (eth0) attached at instance creation, not a pre-existing network interface i.e., referenced in a <span pulumi-lang-nodejs="`networkInterface`" pulumi-lang-dotnet="`NetworkInterface`" pulumi-lang-go="`networkInterface`" pulumi-lang-python="`network_interface`" pulumi-lang-yaml="`networkInterface`" pulumi-lang-java="`networkInterface`">`network_interface`</span> block. Refer to the [Elastic network interfaces documentation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#AvailableIpPerENI) to see the maximum number of private IP addresses allowed per instance type.
+func (o InstanceOverridesPtrOutput) SecondaryPrivateIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SecondaryPrivateIps
+	}).(pulumi.StringArrayOutput)
+}
+
+// Controls if traffic is routed to the instance when the destination address does not match the instance. Used for NAT or VPNs. Defaults true.
+func (o InstanceOverridesPtrOutput) SourceDestCheck() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SourceDestCheck
+	}).(pulumi.BoolPtrOutput)
+}
+
+// VPC Subnet ID to launch in.
+func (o InstanceOverridesPtrOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Map of tags to assign to the resource. Note that these tags apply to the instance and not block storage devices. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o InstanceOverridesPtrOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *InstanceOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringMapOutput)
+}
+
+// Tenancy of the instance (if the instance is running in a VPC). An instance with a tenancy of <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span> runs on single-tenant hardware. The <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span> tenancy is not supported for the import-instance command. Valid values are <span pulumi-lang-nodejs="`default`" pulumi-lang-dotnet="`Default`" pulumi-lang-go="`default`" pulumi-lang-python="`default`" pulumi-lang-yaml="`default`" pulumi-lang-java="`default`">`default`</span>, <span pulumi-lang-nodejs="`dedicated`" pulumi-lang-dotnet="`Dedicated`" pulumi-lang-go="`dedicated`" pulumi-lang-python="`dedicated`" pulumi-lang-yaml="`dedicated`" pulumi-lang-java="`dedicated`">`dedicated`</span>, and <span pulumi-lang-nodejs="`host`" pulumi-lang-dotnet="`Host`" pulumi-lang-go="`host`" pulumi-lang-python="`host`" pulumi-lang-yaml="`host`" pulumi-lang-java="`host`">`host`</span>.
+func (o InstanceOverridesPtrOutput) Tenancy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Tenancy
+	}).(pulumi.StringPtrOutput)
+}
+
+// User data to provide when launching the instance. Do not pass gzip-compressed data via this argument; see <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> instead. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+func (o InstanceOverridesPtrOutput) UserData() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserData
+	}).(pulumi.StringPtrOutput)
+}
+
+// Can be used instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> to pass base64-encoded binary data directly. Use this instead of <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> whenever the value is not a valid UTF-8 string. For example, gzip-encoded user data must be base64-encoded and passed via this argument to avoid corruption. Updates to this field will trigger a stop/start of the EC2 instance by default. If the <span pulumi-lang-nodejs="`userDataReplaceOnChange`" pulumi-lang-dotnet="`UserDataReplaceOnChange`" pulumi-lang-go="`userDataReplaceOnChange`" pulumi-lang-python="`user_data_replace_on_change`" pulumi-lang-yaml="`userDataReplaceOnChange`" pulumi-lang-java="`userDataReplaceOnChange`">`user_data_replace_on_change`</span> is set then updates to this field will trigger a destroy and recreate of the EC2 instance.
+func (o InstanceOverridesPtrOutput) UserDataBase64() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserDataBase64
+	}).(pulumi.StringPtrOutput)
+}
+
+// When used in combination with <span pulumi-lang-nodejs="`userData`" pulumi-lang-dotnet="`UserData`" pulumi-lang-go="`userData`" pulumi-lang-python="`user_data`" pulumi-lang-yaml="`userData`" pulumi-lang-java="`userData`">`user_data`</span> or <span pulumi-lang-nodejs="`userDataBase64`" pulumi-lang-dotnet="`UserDataBase64`" pulumi-lang-go="`userDataBase64`" pulumi-lang-python="`user_data_base64`" pulumi-lang-yaml="`userDataBase64`" pulumi-lang-java="`userDataBase64`">`user_data_base64`</span> will trigger a destroy and recreate of the EC2 instance when set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span> if not set.
+func (o InstanceOverridesPtrOutput) UserDataReplaceOnChange() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *InstanceOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UserDataReplaceOnChange
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Map of tags to assign, at instance-creation time, to root and EBS volumes.
+//
+// > **NOTE:** Do not use <span pulumi-lang-nodejs="`volumeTags`" pulumi-lang-dotnet="`VolumeTags`" pulumi-lang-go="`volumeTags`" pulumi-lang-python="`volume_tags`" pulumi-lang-yaml="`volumeTags`" pulumi-lang-java="`volumeTags`">`volume_tags`</span> if you plan to manage block device tags outside the <span pulumi-lang-nodejs="`aws.ec2.Instance`" pulumi-lang-dotnet="`aws.ec2.Instance`" pulumi-lang-go="`ec2.Instance`" pulumi-lang-python="`ec2.Instance`" pulumi-lang-yaml="`aws.ec2.Instance`" pulumi-lang-java="`aws.ec2.Instance`">`aws.ec2.Instance`</span> configuration, such as using <span pulumi-lang-nodejs="`tags`" pulumi-lang-dotnet="`Tags`" pulumi-lang-go="`tags`" pulumi-lang-python="`tags`" pulumi-lang-yaml="`tags`" pulumi-lang-java="`tags`">`tags`</span> in an <span pulumi-lang-nodejs="`aws.ebs.Volume`" pulumi-lang-dotnet="`aws.ebs.Volume`" pulumi-lang-go="`ebs.Volume`" pulumi-lang-python="`ebs.Volume`" pulumi-lang-yaml="`aws.ebs.Volume`" pulumi-lang-java="`aws.ebs.Volume`">`aws.ebs.Volume`</span> resource attached via <span pulumi-lang-nodejs="`aws.ec2.VolumeAttachment`" pulumi-lang-dotnet="`aws.ec2.VolumeAttachment`" pulumi-lang-go="`ec2.VolumeAttachment`" pulumi-lang-python="`ec2.VolumeAttachment`" pulumi-lang-yaml="`aws.ec2.VolumeAttachment`" pulumi-lang-java="`aws.ec2.VolumeAttachment`">`aws.ec2.VolumeAttachment`</span>. Doing so will result in resource cycling and inconsistent behavior.
+func (o InstanceOverridesPtrOutput) VolumeTags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *InstanceOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.VolumeTags
+	}).(pulumi.StringMapOutput)
+}
+
+// List of security group IDs to associate with.
+func (o InstanceOverridesPtrOutput) VpcSecurityGroupIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceOverrides) []string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcSecurityGroupIds
+	}).(pulumi.StringArrayOutput)
+}
+
+type InstanceVpcArgs struct {
+	// Adds the rule AWS puts on a new security group (all traffic to 0.0.0.0/0). Off by default. Logs a preview warning when on. App.defaults.vpc.allowAllOutbound sets it for every Anvil security group in the app; an explicit value here wins.
+	AllowAllOutbound *bool `pulumi:"allowAllOutbound"`
+	// CIDR-scoped egress rules. One SG rule per port per CIDR.
+	Cidrs []InstanceVpcCidrArgs `pulumi:"cidrs"`
+	// Set when the subnet routes outbound traffic through a NAT gateway or instance. Adds outbound 443 to 0.0.0.0/0.
+	HasNat *bool `pulumi:"hasNat"`
+	// Places the instance in the first of these subnets. Accepts Output<string[]> - pass vpc.privateSubnetIds directly. Ignored when subnetId is set.
+	PrivateSubnetIds interface{} `pulumi:"privateSubnetIds"`
+	// Places the instance in this subnet. Use it for a public subnet with publicIp.
+	SubnetId *string `pulumi:"subnetId"`
+	// The ID of the VPC. Accepts Output<string> - pass vpc.vpcId directly.
+	VpcId interface{} `pulumi:"vpcId"`
+}
+
+// InstanceVpcArgsInput is an input type that accepts InstanceVpcArgsArgs and InstanceVpcArgsOutput values.
+// You can construct a concrete instance of `InstanceVpcArgsInput` via:
+//
+//	InstanceVpcArgsArgs{...}
+type InstanceVpcArgsInput interface {
+	pulumi.Input
+
+	ToInstanceVpcArgsOutput() InstanceVpcArgsOutput
+	ToInstanceVpcArgsOutputWithContext(context.Context) InstanceVpcArgsOutput
+}
+
+type InstanceVpcArgsArgs struct {
+	// Adds the rule AWS puts on a new security group (all traffic to 0.0.0.0/0). Off by default. Logs a preview warning when on. App.defaults.vpc.allowAllOutbound sets it for every Anvil security group in the app; an explicit value here wins.
+	AllowAllOutbound pulumi.BoolPtrInput `pulumi:"allowAllOutbound"`
+	// CIDR-scoped egress rules. One SG rule per port per CIDR.
+	Cidrs InstanceVpcCidrArgsArrayInput `pulumi:"cidrs"`
+	// Set when the subnet routes outbound traffic through a NAT gateway or instance. Adds outbound 443 to 0.0.0.0/0.
+	HasNat pulumi.BoolPtrInput `pulumi:"hasNat"`
+	// Places the instance in the first of these subnets. Accepts Output<string[]> - pass vpc.privateSubnetIds directly. Ignored when subnetId is set.
+	PrivateSubnetIds pulumi.Input `pulumi:"privateSubnetIds"`
+	// Places the instance in this subnet. Use it for a public subnet with publicIp.
+	SubnetId pulumi.StringPtrInput `pulumi:"subnetId"`
+	// The ID of the VPC. Accepts Output<string> - pass vpc.vpcId directly.
+	VpcId pulumi.Input `pulumi:"vpcId"`
+}
+
+func (InstanceVpcArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceVpcArgs)(nil)).Elem()
+}
+
+func (i InstanceVpcArgsArgs) ToInstanceVpcArgsOutput() InstanceVpcArgsOutput {
+	return i.ToInstanceVpcArgsOutputWithContext(context.Background())
+}
+
+func (i InstanceVpcArgsArgs) ToInstanceVpcArgsOutputWithContext(ctx context.Context) InstanceVpcArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceVpcArgsOutput)
+}
+
+type InstanceVpcArgsOutput struct{ *pulumi.OutputState }
+
+func (InstanceVpcArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceVpcArgs)(nil)).Elem()
+}
+
+func (o InstanceVpcArgsOutput) ToInstanceVpcArgsOutput() InstanceVpcArgsOutput {
+	return o
+}
+
+func (o InstanceVpcArgsOutput) ToInstanceVpcArgsOutputWithContext(ctx context.Context) InstanceVpcArgsOutput {
+	return o
+}
+
+// Adds the rule AWS puts on a new security group (all traffic to 0.0.0.0/0). Off by default. Logs a preview warning when on. App.defaults.vpc.allowAllOutbound sets it for every Anvil security group in the app; an explicit value here wins.
+func (o InstanceVpcArgsOutput) AllowAllOutbound() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) *bool { return v.AllowAllOutbound }).(pulumi.BoolPtrOutput)
+}
+
+// CIDR-scoped egress rules. One SG rule per port per CIDR.
+func (o InstanceVpcArgsOutput) Cidrs() InstanceVpcCidrArgsArrayOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) []InstanceVpcCidrArgs { return v.Cidrs }).(InstanceVpcCidrArgsArrayOutput)
+}
+
+// Set when the subnet routes outbound traffic through a NAT gateway or instance. Adds outbound 443 to 0.0.0.0/0.
+func (o InstanceVpcArgsOutput) HasNat() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) *bool { return v.HasNat }).(pulumi.BoolPtrOutput)
+}
+
+// Places the instance in the first of these subnets. Accepts Output<string[]> - pass vpc.privateSubnetIds directly. Ignored when subnetId is set.
+func (o InstanceVpcArgsOutput) PrivateSubnetIds() pulumi.AnyOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) interface{} { return v.PrivateSubnetIds }).(pulumi.AnyOutput)
+}
+
+// Places the instance in this subnet. Use it for a public subnet with publicIp.
+func (o InstanceVpcArgsOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) *string { return v.SubnetId }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the VPC. Accepts Output<string> - pass vpc.vpcId directly.
+func (o InstanceVpcArgsOutput) VpcId() pulumi.AnyOutput {
+	return o.ApplyT(func(v InstanceVpcArgs) interface{} { return v.VpcId }).(pulumi.AnyOutput)
+}
+
+type InstanceVpcCidrArgs struct {
+	// TCP ports to allow. Required - be explicit.
+	Ports []int `pulumi:"ports"`
+	// IPv4 CIDR block, e.g. 10.0.0.0/8
+	Range string `pulumi:"range"`
+}
+
+// InstanceVpcCidrArgsInput is an input type that accepts InstanceVpcCidrArgsArgs and InstanceVpcCidrArgsOutput values.
+// You can construct a concrete instance of `InstanceVpcCidrArgsInput` via:
+//
+//	InstanceVpcCidrArgsArgs{...}
+type InstanceVpcCidrArgsInput interface {
+	pulumi.Input
+
+	ToInstanceVpcCidrArgsOutput() InstanceVpcCidrArgsOutput
+	ToInstanceVpcCidrArgsOutputWithContext(context.Context) InstanceVpcCidrArgsOutput
+}
+
+type InstanceVpcCidrArgsArgs struct {
+	// TCP ports to allow. Required - be explicit.
+	Ports pulumi.IntArrayInput `pulumi:"ports"`
+	// IPv4 CIDR block, e.g. 10.0.0.0/8
+	Range pulumi.StringInput `pulumi:"range"`
+}
+
+func (InstanceVpcCidrArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceVpcCidrArgs)(nil)).Elem()
+}
+
+func (i InstanceVpcCidrArgsArgs) ToInstanceVpcCidrArgsOutput() InstanceVpcCidrArgsOutput {
+	return i.ToInstanceVpcCidrArgsOutputWithContext(context.Background())
+}
+
+func (i InstanceVpcCidrArgsArgs) ToInstanceVpcCidrArgsOutputWithContext(ctx context.Context) InstanceVpcCidrArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceVpcCidrArgsOutput)
+}
+
+// InstanceVpcCidrArgsArrayInput is an input type that accepts InstanceVpcCidrArgsArray and InstanceVpcCidrArgsArrayOutput values.
+// You can construct a concrete instance of `InstanceVpcCidrArgsArrayInput` via:
+//
+//	InstanceVpcCidrArgsArray{ InstanceVpcCidrArgsArgs{...} }
+type InstanceVpcCidrArgsArrayInput interface {
+	pulumi.Input
+
+	ToInstanceVpcCidrArgsArrayOutput() InstanceVpcCidrArgsArrayOutput
+	ToInstanceVpcCidrArgsArrayOutputWithContext(context.Context) InstanceVpcCidrArgsArrayOutput
+}
+
+type InstanceVpcCidrArgsArray []InstanceVpcCidrArgsInput
+
+func (InstanceVpcCidrArgsArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceVpcCidrArgs)(nil)).Elem()
+}
+
+func (i InstanceVpcCidrArgsArray) ToInstanceVpcCidrArgsArrayOutput() InstanceVpcCidrArgsArrayOutput {
+	return i.ToInstanceVpcCidrArgsArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceVpcCidrArgsArray) ToInstanceVpcCidrArgsArrayOutputWithContext(ctx context.Context) InstanceVpcCidrArgsArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceVpcCidrArgsArrayOutput)
+}
+
+type InstanceVpcCidrArgsOutput struct{ *pulumi.OutputState }
+
+func (InstanceVpcCidrArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceVpcCidrArgs)(nil)).Elem()
+}
+
+func (o InstanceVpcCidrArgsOutput) ToInstanceVpcCidrArgsOutput() InstanceVpcCidrArgsOutput {
+	return o
+}
+
+func (o InstanceVpcCidrArgsOutput) ToInstanceVpcCidrArgsOutputWithContext(ctx context.Context) InstanceVpcCidrArgsOutput {
+	return o
+}
+
+// TCP ports to allow. Required - be explicit.
+func (o InstanceVpcCidrArgsOutput) Ports() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v InstanceVpcCidrArgs) []int { return v.Ports }).(pulumi.IntArrayOutput)
+}
+
+// IPv4 CIDR block, e.g. 10.0.0.0/8
+func (o InstanceVpcCidrArgsOutput) Range() pulumi.StringOutput {
+	return o.ApplyT(func(v InstanceVpcCidrArgs) string { return v.Range }).(pulumi.StringOutput)
+}
+
+type InstanceVpcCidrArgsArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceVpcCidrArgsArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceVpcCidrArgs)(nil)).Elem()
+}
+
+func (o InstanceVpcCidrArgsArrayOutput) ToInstanceVpcCidrArgsArrayOutput() InstanceVpcCidrArgsArrayOutput {
+	return o
+}
+
+func (o InstanceVpcCidrArgsArrayOutput) ToInstanceVpcCidrArgsArrayOutputWithContext(ctx context.Context) InstanceVpcCidrArgsArrayOutput {
+	return o
+}
+
+func (o InstanceVpcCidrArgsArrayOutput) Index(i pulumi.IntInput) InstanceVpcCidrArgsOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceVpcCidrArgs {
+		return vs[0].([]InstanceVpcCidrArgs)[vs[1].(int)]
+	}).(InstanceVpcCidrArgsOutput)
+}
+
 // One consumer of the stream.
 type KinesisConsumerArgs struct {
 	// Most records sent to the Lambda in one invocation, 1–10000. Default: 100.
@@ -14383,6 +15777,219 @@ func (o LambdaVpcCidrArgsArrayOutput) Index(i pulumi.IntInput) LambdaVpcCidrArgs
 	}).(LambdaVpcCidrArgsOutput)
 }
 
+type NetworkInterfaceAttachmentHatch struct {
+	// Network interface index (int).
+	DeviceIndex *int `pulumi:"deviceIndex"`
+	// Instance ID to attach.
+	InstanceId *string `pulumi:"instanceId"`
+	// Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
+	NetworkCardIndex *int `pulumi:"networkCardIndex"`
+	// ENI ID to attach.
+	NetworkInterfaceId *string `pulumi:"networkInterfaceId"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region *string `pulumi:"region"`
+}
+
+// NetworkInterfaceAttachmentHatchInput is an input type that accepts NetworkInterfaceAttachmentHatchArgs and NetworkInterfaceAttachmentHatchOutput values.
+// You can construct a concrete instance of `NetworkInterfaceAttachmentHatchInput` via:
+//
+//	NetworkInterfaceAttachmentHatchArgs{...}
+type NetworkInterfaceAttachmentHatchInput interface {
+	pulumi.Input
+
+	ToNetworkInterfaceAttachmentHatchOutput() NetworkInterfaceAttachmentHatchOutput
+	ToNetworkInterfaceAttachmentHatchOutputWithContext(context.Context) NetworkInterfaceAttachmentHatchOutput
+}
+
+type NetworkInterfaceAttachmentHatchArgs struct {
+	// Network interface index (int).
+	DeviceIndex pulumi.IntPtrInput `pulumi:"deviceIndex"`
+	// Instance ID to attach.
+	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
+	// Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
+	NetworkCardIndex pulumi.IntPtrInput `pulumi:"networkCardIndex"`
+	// ENI ID to attach.
+	NetworkInterfaceId pulumi.StringPtrInput `pulumi:"networkInterfaceId"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region pulumi.StringPtrInput `pulumi:"region"`
+}
+
+func (NetworkInterfaceAttachmentHatchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkInterfaceAttachmentHatch)(nil)).Elem()
+}
+
+func (i NetworkInterfaceAttachmentHatchArgs) ToNetworkInterfaceAttachmentHatchOutput() NetworkInterfaceAttachmentHatchOutput {
+	return i.ToNetworkInterfaceAttachmentHatchOutputWithContext(context.Background())
+}
+
+func (i NetworkInterfaceAttachmentHatchArgs) ToNetworkInterfaceAttachmentHatchOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkInterfaceAttachmentHatchOutput)
+}
+
+func (i NetworkInterfaceAttachmentHatchArgs) ToNetworkInterfaceAttachmentHatchPtrOutput() NetworkInterfaceAttachmentHatchPtrOutput {
+	return i.ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(context.Background())
+}
+
+func (i NetworkInterfaceAttachmentHatchArgs) ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkInterfaceAttachmentHatchOutput).ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(ctx)
+}
+
+// NetworkInterfaceAttachmentHatchPtrInput is an input type that accepts NetworkInterfaceAttachmentHatchArgs, NetworkInterfaceAttachmentHatchPtr and NetworkInterfaceAttachmentHatchPtrOutput values.
+// You can construct a concrete instance of `NetworkInterfaceAttachmentHatchPtrInput` via:
+//
+//	        NetworkInterfaceAttachmentHatchArgs{...}
+//
+//	or:
+//
+//	        nil
+type NetworkInterfaceAttachmentHatchPtrInput interface {
+	pulumi.Input
+
+	ToNetworkInterfaceAttachmentHatchPtrOutput() NetworkInterfaceAttachmentHatchPtrOutput
+	ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(context.Context) NetworkInterfaceAttachmentHatchPtrOutput
+}
+
+type networkInterfaceAttachmentHatchPtrType NetworkInterfaceAttachmentHatchArgs
+
+func NetworkInterfaceAttachmentHatchPtr(v *NetworkInterfaceAttachmentHatchArgs) NetworkInterfaceAttachmentHatchPtrInput {
+	return (*networkInterfaceAttachmentHatchPtrType)(v)
+}
+
+func (*networkInterfaceAttachmentHatchPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkInterfaceAttachmentHatch)(nil)).Elem()
+}
+
+func (i *networkInterfaceAttachmentHatchPtrType) ToNetworkInterfaceAttachmentHatchPtrOutput() NetworkInterfaceAttachmentHatchPtrOutput {
+	return i.ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(context.Background())
+}
+
+func (i *networkInterfaceAttachmentHatchPtrType) ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkInterfaceAttachmentHatchPtrOutput)
+}
+
+type NetworkInterfaceAttachmentHatchOutput struct{ *pulumi.OutputState }
+
+func (NetworkInterfaceAttachmentHatchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkInterfaceAttachmentHatch)(nil)).Elem()
+}
+
+func (o NetworkInterfaceAttachmentHatchOutput) ToNetworkInterfaceAttachmentHatchOutput() NetworkInterfaceAttachmentHatchOutput {
+	return o
+}
+
+func (o NetworkInterfaceAttachmentHatchOutput) ToNetworkInterfaceAttachmentHatchOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchOutput {
+	return o
+}
+
+func (o NetworkInterfaceAttachmentHatchOutput) ToNetworkInterfaceAttachmentHatchPtrOutput() NetworkInterfaceAttachmentHatchPtrOutput {
+	return o.ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkInterfaceAttachmentHatchOutput) ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NetworkInterfaceAttachmentHatch) *NetworkInterfaceAttachmentHatch {
+		return &v
+	}).(NetworkInterfaceAttachmentHatchPtrOutput)
+}
+
+// Network interface index (int).
+func (o NetworkInterfaceAttachmentHatchOutput) DeviceIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NetworkInterfaceAttachmentHatch) *int { return v.DeviceIndex }).(pulumi.IntPtrOutput)
+}
+
+// Instance ID to attach.
+func (o NetworkInterfaceAttachmentHatchOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkInterfaceAttachmentHatch) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
+func (o NetworkInterfaceAttachmentHatchOutput) NetworkCardIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NetworkInterfaceAttachmentHatch) *int { return v.NetworkCardIndex }).(pulumi.IntPtrOutput)
+}
+
+// ENI ID to attach.
+func (o NetworkInterfaceAttachmentHatchOutput) NetworkInterfaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkInterfaceAttachmentHatch) *string { return v.NetworkInterfaceId }).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o NetworkInterfaceAttachmentHatchOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NetworkInterfaceAttachmentHatch) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+type NetworkInterfaceAttachmentHatchPtrOutput struct{ *pulumi.OutputState }
+
+func (NetworkInterfaceAttachmentHatchPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkInterfaceAttachmentHatch)(nil)).Elem()
+}
+
+func (o NetworkInterfaceAttachmentHatchPtrOutput) ToNetworkInterfaceAttachmentHatchPtrOutput() NetworkInterfaceAttachmentHatchPtrOutput {
+	return o
+}
+
+func (o NetworkInterfaceAttachmentHatchPtrOutput) ToNetworkInterfaceAttachmentHatchPtrOutputWithContext(ctx context.Context) NetworkInterfaceAttachmentHatchPtrOutput {
+	return o
+}
+
+func (o NetworkInterfaceAttachmentHatchPtrOutput) Elem() NetworkInterfaceAttachmentHatchOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) NetworkInterfaceAttachmentHatch {
+		if v != nil {
+			return *v
+		}
+		var ret NetworkInterfaceAttachmentHatch
+		return ret
+	}).(NetworkInterfaceAttachmentHatchOutput)
+}
+
+// Network interface index (int).
+func (o NetworkInterfaceAttachmentHatchPtrOutput) DeviceIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DeviceIndex
+	}).(pulumi.IntPtrOutput)
+}
+
+// Instance ID to attach.
+func (o NetworkInterfaceAttachmentHatchPtrOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Index of the network card. Specify a value greater than 0 when using multiple network cards, which are supported by [some instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html#network-cards). The default is 0.
+func (o NetworkInterfaceAttachmentHatchPtrOutput) NetworkCardIndex() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkCardIndex
+	}).(pulumi.IntPtrOutput)
+}
+
+// ENI ID to attach.
+func (o NetworkInterfaceAttachmentHatchPtrOutput) NetworkInterfaceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkInterfaceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o NetworkInterfaceAttachmentHatchPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NetworkInterfaceAttachmentHatch) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
 type PABHatch struct {
 	// Whether Amazon S3 should block public ACLs for this bucket. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>. Enabling this setting does not affect existing policies or ACLs. When set to <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span> causes the following behavior:
 	// * PUT Bucket ACL and PUT Object ACL calls will fail if the specified ACL allows public access.
@@ -15722,6 +17329,1084 @@ func (o QueueOverridesPtrOutput) VisibilityTimeoutSeconds() pulumi.IntPtrOutput 
 		}
 		return v.VisibilityTimeoutSeconds
 	}).(pulumi.IntPtrOutput)
+}
+
+type RepositoryHatchArgs struct {
+	Repository *RepositoryOverrides `pulumi:"repository"`
+}
+
+// RepositoryHatchArgsInput is an input type that accepts RepositoryHatchArgsArgs and RepositoryHatchArgsOutput values.
+// You can construct a concrete instance of `RepositoryHatchArgsInput` via:
+//
+//	RepositoryHatchArgsArgs{...}
+type RepositoryHatchArgsInput interface {
+	pulumi.Input
+
+	ToRepositoryHatchArgsOutput() RepositoryHatchArgsOutput
+	ToRepositoryHatchArgsOutputWithContext(context.Context) RepositoryHatchArgsOutput
+}
+
+type RepositoryHatchArgsArgs struct {
+	Repository RepositoryOverridesPtrInput `pulumi:"repository"`
+}
+
+func (RepositoryHatchArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepositoryHatchArgs)(nil)).Elem()
+}
+
+func (i RepositoryHatchArgsArgs) ToRepositoryHatchArgsOutput() RepositoryHatchArgsOutput {
+	return i.ToRepositoryHatchArgsOutputWithContext(context.Background())
+}
+
+func (i RepositoryHatchArgsArgs) ToRepositoryHatchArgsOutputWithContext(ctx context.Context) RepositoryHatchArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryHatchArgsOutput)
+}
+
+func (i RepositoryHatchArgsArgs) ToRepositoryHatchArgsPtrOutput() RepositoryHatchArgsPtrOutput {
+	return i.ToRepositoryHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i RepositoryHatchArgsArgs) ToRepositoryHatchArgsPtrOutputWithContext(ctx context.Context) RepositoryHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryHatchArgsOutput).ToRepositoryHatchArgsPtrOutputWithContext(ctx)
+}
+
+// RepositoryHatchArgsPtrInput is an input type that accepts RepositoryHatchArgsArgs, RepositoryHatchArgsPtr and RepositoryHatchArgsPtrOutput values.
+// You can construct a concrete instance of `RepositoryHatchArgsPtrInput` via:
+//
+//	        RepositoryHatchArgsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RepositoryHatchArgsPtrInput interface {
+	pulumi.Input
+
+	ToRepositoryHatchArgsPtrOutput() RepositoryHatchArgsPtrOutput
+	ToRepositoryHatchArgsPtrOutputWithContext(context.Context) RepositoryHatchArgsPtrOutput
+}
+
+type repositoryHatchArgsPtrType RepositoryHatchArgsArgs
+
+func RepositoryHatchArgsPtr(v *RepositoryHatchArgsArgs) RepositoryHatchArgsPtrInput {
+	return (*repositoryHatchArgsPtrType)(v)
+}
+
+func (*repositoryHatchArgsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepositoryHatchArgs)(nil)).Elem()
+}
+
+func (i *repositoryHatchArgsPtrType) ToRepositoryHatchArgsPtrOutput() RepositoryHatchArgsPtrOutput {
+	return i.ToRepositoryHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i *repositoryHatchArgsPtrType) ToRepositoryHatchArgsPtrOutputWithContext(ctx context.Context) RepositoryHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryHatchArgsPtrOutput)
+}
+
+type RepositoryHatchArgsOutput struct{ *pulumi.OutputState }
+
+func (RepositoryHatchArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepositoryHatchArgs)(nil)).Elem()
+}
+
+func (o RepositoryHatchArgsOutput) ToRepositoryHatchArgsOutput() RepositoryHatchArgsOutput {
+	return o
+}
+
+func (o RepositoryHatchArgsOutput) ToRepositoryHatchArgsOutputWithContext(ctx context.Context) RepositoryHatchArgsOutput {
+	return o
+}
+
+func (o RepositoryHatchArgsOutput) ToRepositoryHatchArgsPtrOutput() RepositoryHatchArgsPtrOutput {
+	return o.ToRepositoryHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (o RepositoryHatchArgsOutput) ToRepositoryHatchArgsPtrOutputWithContext(ctx context.Context) RepositoryHatchArgsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RepositoryHatchArgs) *RepositoryHatchArgs {
+		return &v
+	}).(RepositoryHatchArgsPtrOutput)
+}
+
+func (o RepositoryHatchArgsOutput) Repository() RepositoryOverridesPtrOutput {
+	return o.ApplyT(func(v RepositoryHatchArgs) *RepositoryOverrides { return v.Repository }).(RepositoryOverridesPtrOutput)
+}
+
+type RepositoryHatchArgsPtrOutput struct{ *pulumi.OutputState }
+
+func (RepositoryHatchArgsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepositoryHatchArgs)(nil)).Elem()
+}
+
+func (o RepositoryHatchArgsPtrOutput) ToRepositoryHatchArgsPtrOutput() RepositoryHatchArgsPtrOutput {
+	return o
+}
+
+func (o RepositoryHatchArgsPtrOutput) ToRepositoryHatchArgsPtrOutputWithContext(ctx context.Context) RepositoryHatchArgsPtrOutput {
+	return o
+}
+
+func (o RepositoryHatchArgsPtrOutput) Elem() RepositoryHatchArgsOutput {
+	return o.ApplyT(func(v *RepositoryHatchArgs) RepositoryHatchArgs {
+		if v != nil {
+			return *v
+		}
+		var ret RepositoryHatchArgs
+		return ret
+	}).(RepositoryHatchArgsOutput)
+}
+
+func (o RepositoryHatchArgsPtrOutput) Repository() RepositoryOverridesPtrOutput {
+	return o.ApplyT(func(v *RepositoryHatchArgs) *RepositoryOverrides {
+		if v == nil {
+			return nil
+		}
+		return v.Repository
+	}).(RepositoryOverridesPtrOutput)
+}
+
+type RepositoryOverrides struct {
+	// Encryption configuration for the repository. See below for schema.
+	EncryptionConfigurations []ecr.RepositoryEncryptionConfiguration `pulumi:"encryptionConfigurations"`
+	// If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, will delete the repository even if it contains images.
+	// Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+	ForceDelete *bool `pulumi:"forceDelete"`
+	// Configuration block that defines image scanning configuration for the repository. By default, image scanning must be manually triggered. See the [ECR User Guide](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) for more information about image scanning.
+	ImageScanningConfiguration *ecr.RepositoryImageScanningConfiguration `pulumi:"imageScanningConfiguration"`
+	// The tag mutability setting for the repository. Must be one of: `MUTABLE`, `IMMUTABLE`, `IMMUTABLE_WITH_EXCLUSION`, or `MUTABLE_WITH_EXCLUSION`. Defaults to `MUTABLE`.
+	ImageTagMutability *string `pulumi:"imageTagMutability"`
+	// Configuration block that defines filters to specify which image tags can override the default tag mutability setting. Only applicable when <span pulumi-lang-nodejs="`imageTagMutability`" pulumi-lang-dotnet="`ImageTagMutability`" pulumi-lang-go="`imageTagMutability`" pulumi-lang-python="`image_tag_mutability`" pulumi-lang-yaml="`imageTagMutability`" pulumi-lang-java="`imageTagMutability`">`image_tag_mutability`</span> is set to `IMMUTABLE_WITH_EXCLUSION` or `MUTABLE_WITH_EXCLUSION`. See below for schema.
+	ImageTagMutabilityExclusionFilters []ecr.RepositoryImageTagMutabilityExclusionFilter `pulumi:"imageTagMutabilityExclusionFilters"`
+	// Name of the repository.
+	Name *string `pulumi:"name"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region *string `pulumi:"region"`
+	// A map of tags to assign to the resource. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags map[string]string `pulumi:"tags"`
+}
+
+// RepositoryOverridesInput is an input type that accepts RepositoryOverridesArgs and RepositoryOverridesOutput values.
+// You can construct a concrete instance of `RepositoryOverridesInput` via:
+//
+//	RepositoryOverridesArgs{...}
+type RepositoryOverridesInput interface {
+	pulumi.Input
+
+	ToRepositoryOverridesOutput() RepositoryOverridesOutput
+	ToRepositoryOverridesOutputWithContext(context.Context) RepositoryOverridesOutput
+}
+
+type RepositoryOverridesArgs struct {
+	// Encryption configuration for the repository. See below for schema.
+	EncryptionConfigurations ecr.RepositoryEncryptionConfigurationArrayInput `pulumi:"encryptionConfigurations"`
+	// If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, will delete the repository even if it contains images.
+	// Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+	ForceDelete pulumi.BoolPtrInput `pulumi:"forceDelete"`
+	// Configuration block that defines image scanning configuration for the repository. By default, image scanning must be manually triggered. See the [ECR User Guide](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) for more information about image scanning.
+	ImageScanningConfiguration ecr.RepositoryImageScanningConfigurationPtrInput `pulumi:"imageScanningConfiguration"`
+	// The tag mutability setting for the repository. Must be one of: `MUTABLE`, `IMMUTABLE`, `IMMUTABLE_WITH_EXCLUSION`, or `MUTABLE_WITH_EXCLUSION`. Defaults to `MUTABLE`.
+	ImageTagMutability pulumi.StringPtrInput `pulumi:"imageTagMutability"`
+	// Configuration block that defines filters to specify which image tags can override the default tag mutability setting. Only applicable when <span pulumi-lang-nodejs="`imageTagMutability`" pulumi-lang-dotnet="`ImageTagMutability`" pulumi-lang-go="`imageTagMutability`" pulumi-lang-python="`image_tag_mutability`" pulumi-lang-yaml="`imageTagMutability`" pulumi-lang-java="`imageTagMutability`">`image_tag_mutability`</span> is set to `IMMUTABLE_WITH_EXCLUSION` or `MUTABLE_WITH_EXCLUSION`. See below for schema.
+	ImageTagMutabilityExclusionFilters ecr.RepositoryImageTagMutabilityExclusionFilterArrayInput `pulumi:"imageTagMutabilityExclusionFilters"`
+	// Name of the repository.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+	Region pulumi.StringPtrInput `pulumi:"region"`
+	// A map of tags to assign to the resource. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+}
+
+func (RepositoryOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepositoryOverrides)(nil)).Elem()
+}
+
+func (i RepositoryOverridesArgs) ToRepositoryOverridesOutput() RepositoryOverridesOutput {
+	return i.ToRepositoryOverridesOutputWithContext(context.Background())
+}
+
+func (i RepositoryOverridesArgs) ToRepositoryOverridesOutputWithContext(ctx context.Context) RepositoryOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryOverridesOutput)
+}
+
+func (i RepositoryOverridesArgs) ToRepositoryOverridesPtrOutput() RepositoryOverridesPtrOutput {
+	return i.ToRepositoryOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i RepositoryOverridesArgs) ToRepositoryOverridesPtrOutputWithContext(ctx context.Context) RepositoryOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryOverridesOutput).ToRepositoryOverridesPtrOutputWithContext(ctx)
+}
+
+// RepositoryOverridesPtrInput is an input type that accepts RepositoryOverridesArgs, RepositoryOverridesPtr and RepositoryOverridesPtrOutput values.
+// You can construct a concrete instance of `RepositoryOverridesPtrInput` via:
+//
+//	        RepositoryOverridesArgs{...}
+//
+//	or:
+//
+//	        nil
+type RepositoryOverridesPtrInput interface {
+	pulumi.Input
+
+	ToRepositoryOverridesPtrOutput() RepositoryOverridesPtrOutput
+	ToRepositoryOverridesPtrOutputWithContext(context.Context) RepositoryOverridesPtrOutput
+}
+
+type repositoryOverridesPtrType RepositoryOverridesArgs
+
+func RepositoryOverridesPtr(v *RepositoryOverridesArgs) RepositoryOverridesPtrInput {
+	return (*repositoryOverridesPtrType)(v)
+}
+
+func (*repositoryOverridesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepositoryOverrides)(nil)).Elem()
+}
+
+func (i *repositoryOverridesPtrType) ToRepositoryOverridesPtrOutput() RepositoryOverridesPtrOutput {
+	return i.ToRepositoryOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i *repositoryOverridesPtrType) ToRepositoryOverridesPtrOutputWithContext(ctx context.Context) RepositoryOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RepositoryOverridesPtrOutput)
+}
+
+type RepositoryOverridesOutput struct{ *pulumi.OutputState }
+
+func (RepositoryOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RepositoryOverrides)(nil)).Elem()
+}
+
+func (o RepositoryOverridesOutput) ToRepositoryOverridesOutput() RepositoryOverridesOutput {
+	return o
+}
+
+func (o RepositoryOverridesOutput) ToRepositoryOverridesOutputWithContext(ctx context.Context) RepositoryOverridesOutput {
+	return o
+}
+
+func (o RepositoryOverridesOutput) ToRepositoryOverridesPtrOutput() RepositoryOverridesPtrOutput {
+	return o.ToRepositoryOverridesPtrOutputWithContext(context.Background())
+}
+
+func (o RepositoryOverridesOutput) ToRepositoryOverridesPtrOutputWithContext(ctx context.Context) RepositoryOverridesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RepositoryOverrides) *RepositoryOverrides {
+		return &v
+	}).(RepositoryOverridesPtrOutput)
+}
+
+// Encryption configuration for the repository. See below for schema.
+func (o RepositoryOverridesOutput) EncryptionConfigurations() ecr.RepositoryEncryptionConfigurationArrayOutput {
+	return o.ApplyT(func(v RepositoryOverrides) []ecr.RepositoryEncryptionConfiguration { return v.EncryptionConfigurations }).(ecr.RepositoryEncryptionConfigurationArrayOutput)
+}
+
+// If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, will delete the repository even if it contains images.
+// Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+func (o RepositoryOverridesOutput) ForceDelete() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RepositoryOverrides) *bool { return v.ForceDelete }).(pulumi.BoolPtrOutput)
+}
+
+// Configuration block that defines image scanning configuration for the repository. By default, image scanning must be manually triggered. See the [ECR User Guide](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) for more information about image scanning.
+func (o RepositoryOverridesOutput) ImageScanningConfiguration() ecr.RepositoryImageScanningConfigurationPtrOutput {
+	return o.ApplyT(func(v RepositoryOverrides) *ecr.RepositoryImageScanningConfiguration {
+		return v.ImageScanningConfiguration
+	}).(ecr.RepositoryImageScanningConfigurationPtrOutput)
+}
+
+// The tag mutability setting for the repository. Must be one of: `MUTABLE`, `IMMUTABLE`, `IMMUTABLE_WITH_EXCLUSION`, or `MUTABLE_WITH_EXCLUSION`. Defaults to `MUTABLE`.
+func (o RepositoryOverridesOutput) ImageTagMutability() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RepositoryOverrides) *string { return v.ImageTagMutability }).(pulumi.StringPtrOutput)
+}
+
+// Configuration block that defines filters to specify which image tags can override the default tag mutability setting. Only applicable when <span pulumi-lang-nodejs="`imageTagMutability`" pulumi-lang-dotnet="`ImageTagMutability`" pulumi-lang-go="`imageTagMutability`" pulumi-lang-python="`image_tag_mutability`" pulumi-lang-yaml="`imageTagMutability`" pulumi-lang-java="`imageTagMutability`">`image_tag_mutability`</span> is set to `IMMUTABLE_WITH_EXCLUSION` or `MUTABLE_WITH_EXCLUSION`. See below for schema.
+func (o RepositoryOverridesOutput) ImageTagMutabilityExclusionFilters() ecr.RepositoryImageTagMutabilityExclusionFilterArrayOutput {
+	return o.ApplyT(func(v RepositoryOverrides) []ecr.RepositoryImageTagMutabilityExclusionFilter {
+		return v.ImageTagMutabilityExclusionFilters
+	}).(ecr.RepositoryImageTagMutabilityExclusionFilterArrayOutput)
+}
+
+// Name of the repository.
+func (o RepositoryOverridesOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RepositoryOverrides) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o RepositoryOverridesOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RepositoryOverrides) *string { return v.Region }).(pulumi.StringPtrOutput)
+}
+
+// A map of tags to assign to the resource. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o RepositoryOverridesOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v RepositoryOverrides) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+type RepositoryOverridesPtrOutput struct{ *pulumi.OutputState }
+
+func (RepositoryOverridesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RepositoryOverrides)(nil)).Elem()
+}
+
+func (o RepositoryOverridesPtrOutput) ToRepositoryOverridesPtrOutput() RepositoryOverridesPtrOutput {
+	return o
+}
+
+func (o RepositoryOverridesPtrOutput) ToRepositoryOverridesPtrOutputWithContext(ctx context.Context) RepositoryOverridesPtrOutput {
+	return o
+}
+
+func (o RepositoryOverridesPtrOutput) Elem() RepositoryOverridesOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) RepositoryOverrides {
+		if v != nil {
+			return *v
+		}
+		var ret RepositoryOverrides
+		return ret
+	}).(RepositoryOverridesOutput)
+}
+
+// Encryption configuration for the repository. See below for schema.
+func (o RepositoryOverridesPtrOutput) EncryptionConfigurations() ecr.RepositoryEncryptionConfigurationArrayOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) []ecr.RepositoryEncryptionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.EncryptionConfigurations
+	}).(ecr.RepositoryEncryptionConfigurationArrayOutput)
+}
+
+// If <span pulumi-lang-nodejs="`true`" pulumi-lang-dotnet="`True`" pulumi-lang-go="`true`" pulumi-lang-python="`true`" pulumi-lang-yaml="`true`" pulumi-lang-java="`true`">`true`</span>, will delete the repository even if it contains images.
+// Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+func (o RepositoryOverridesPtrOutput) ForceDelete() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ForceDelete
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Configuration block that defines image scanning configuration for the repository. By default, image scanning must be manually triggered. See the [ECR User Guide](https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html) for more information about image scanning.
+func (o RepositoryOverridesPtrOutput) ImageScanningConfiguration() ecr.RepositoryImageScanningConfigurationPtrOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) *ecr.RepositoryImageScanningConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.ImageScanningConfiguration
+	}).(ecr.RepositoryImageScanningConfigurationPtrOutput)
+}
+
+// The tag mutability setting for the repository. Must be one of: `MUTABLE`, `IMMUTABLE`, `IMMUTABLE_WITH_EXCLUSION`, or `MUTABLE_WITH_EXCLUSION`. Defaults to `MUTABLE`.
+func (o RepositoryOverridesPtrOutput) ImageTagMutability() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageTagMutability
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration block that defines filters to specify which image tags can override the default tag mutability setting. Only applicable when <span pulumi-lang-nodejs="`imageTagMutability`" pulumi-lang-dotnet="`ImageTagMutability`" pulumi-lang-go="`imageTagMutability`" pulumi-lang-python="`image_tag_mutability`" pulumi-lang-yaml="`imageTagMutability`" pulumi-lang-java="`imageTagMutability`">`image_tag_mutability`</span> is set to `IMMUTABLE_WITH_EXCLUSION` or `MUTABLE_WITH_EXCLUSION`. See below for schema.
+func (o RepositoryOverridesPtrOutput) ImageTagMutabilityExclusionFilters() ecr.RepositoryImageTagMutabilityExclusionFilterArrayOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) []ecr.RepositoryImageTagMutabilityExclusionFilter {
+		if v == nil {
+			return nil
+		}
+		return v.ImageTagMutabilityExclusionFilters
+	}).(ecr.RepositoryImageTagMutabilityExclusionFilterArrayOutput)
+}
+
+// Name of the repository.
+func (o RepositoryOverridesPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
+func (o RepositoryOverridesPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+// A map of tags to assign to the resource. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o RepositoryOverridesPtrOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *RepositoryOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringMapOutput)
+}
+
+type RoleHatchArgs struct {
+	Role *RoleOverrides `pulumi:"role"`
+}
+
+// RoleHatchArgsInput is an input type that accepts RoleHatchArgsArgs and RoleHatchArgsOutput values.
+// You can construct a concrete instance of `RoleHatchArgsInput` via:
+//
+//	RoleHatchArgsArgs{...}
+type RoleHatchArgsInput interface {
+	pulumi.Input
+
+	ToRoleHatchArgsOutput() RoleHatchArgsOutput
+	ToRoleHatchArgsOutputWithContext(context.Context) RoleHatchArgsOutput
+}
+
+type RoleHatchArgsArgs struct {
+	Role RoleOverridesPtrInput `pulumi:"role"`
+}
+
+func (RoleHatchArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleHatchArgs)(nil)).Elem()
+}
+
+func (i RoleHatchArgsArgs) ToRoleHatchArgsOutput() RoleHatchArgsOutput {
+	return i.ToRoleHatchArgsOutputWithContext(context.Background())
+}
+
+func (i RoleHatchArgsArgs) ToRoleHatchArgsOutputWithContext(ctx context.Context) RoleHatchArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleHatchArgsOutput)
+}
+
+func (i RoleHatchArgsArgs) ToRoleHatchArgsPtrOutput() RoleHatchArgsPtrOutput {
+	return i.ToRoleHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i RoleHatchArgsArgs) ToRoleHatchArgsPtrOutputWithContext(ctx context.Context) RoleHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleHatchArgsOutput).ToRoleHatchArgsPtrOutputWithContext(ctx)
+}
+
+// RoleHatchArgsPtrInput is an input type that accepts RoleHatchArgsArgs, RoleHatchArgsPtr and RoleHatchArgsPtrOutput values.
+// You can construct a concrete instance of `RoleHatchArgsPtrInput` via:
+//
+//	        RoleHatchArgsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RoleHatchArgsPtrInput interface {
+	pulumi.Input
+
+	ToRoleHatchArgsPtrOutput() RoleHatchArgsPtrOutput
+	ToRoleHatchArgsPtrOutputWithContext(context.Context) RoleHatchArgsPtrOutput
+}
+
+type roleHatchArgsPtrType RoleHatchArgsArgs
+
+func RoleHatchArgsPtr(v *RoleHatchArgsArgs) RoleHatchArgsPtrInput {
+	return (*roleHatchArgsPtrType)(v)
+}
+
+func (*roleHatchArgsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoleHatchArgs)(nil)).Elem()
+}
+
+func (i *roleHatchArgsPtrType) ToRoleHatchArgsPtrOutput() RoleHatchArgsPtrOutput {
+	return i.ToRoleHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (i *roleHatchArgsPtrType) ToRoleHatchArgsPtrOutputWithContext(ctx context.Context) RoleHatchArgsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleHatchArgsPtrOutput)
+}
+
+type RoleHatchArgsOutput struct{ *pulumi.OutputState }
+
+func (RoleHatchArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleHatchArgs)(nil)).Elem()
+}
+
+func (o RoleHatchArgsOutput) ToRoleHatchArgsOutput() RoleHatchArgsOutput {
+	return o
+}
+
+func (o RoleHatchArgsOutput) ToRoleHatchArgsOutputWithContext(ctx context.Context) RoleHatchArgsOutput {
+	return o
+}
+
+func (o RoleHatchArgsOutput) ToRoleHatchArgsPtrOutput() RoleHatchArgsPtrOutput {
+	return o.ToRoleHatchArgsPtrOutputWithContext(context.Background())
+}
+
+func (o RoleHatchArgsOutput) ToRoleHatchArgsPtrOutputWithContext(ctx context.Context) RoleHatchArgsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RoleHatchArgs) *RoleHatchArgs {
+		return &v
+	}).(RoleHatchArgsPtrOutput)
+}
+
+func (o RoleHatchArgsOutput) Role() RoleOverridesPtrOutput {
+	return o.ApplyT(func(v RoleHatchArgs) *RoleOverrides { return v.Role }).(RoleOverridesPtrOutput)
+}
+
+type RoleHatchArgsPtrOutput struct{ *pulumi.OutputState }
+
+func (RoleHatchArgsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoleHatchArgs)(nil)).Elem()
+}
+
+func (o RoleHatchArgsPtrOutput) ToRoleHatchArgsPtrOutput() RoleHatchArgsPtrOutput {
+	return o
+}
+
+func (o RoleHatchArgsPtrOutput) ToRoleHatchArgsPtrOutputWithContext(ctx context.Context) RoleHatchArgsPtrOutput {
+	return o
+}
+
+func (o RoleHatchArgsPtrOutput) Elem() RoleHatchArgsOutput {
+	return o.ApplyT(func(v *RoleHatchArgs) RoleHatchArgs {
+		if v != nil {
+			return *v
+		}
+		var ret RoleHatchArgs
+		return ret
+	}).(RoleHatchArgsOutput)
+}
+
+func (o RoleHatchArgsPtrOutput) Role() RoleOverridesPtrOutput {
+	return o.ApplyT(func(v *RoleHatchArgs) *RoleOverrides {
+		if v == nil {
+			return nil
+		}
+		return v.Role
+	}).(RoleOverridesPtrOutput)
+}
+
+type RoleOverrides struct {
+	// Policy that grants an entity permission to assume the role.
+	//
+	// > **NOTE:** The <span pulumi-lang-nodejs="`assumeRolePolicy`" pulumi-lang-dotnet="`AssumeRolePolicy`" pulumi-lang-go="`assumeRolePolicy`" pulumi-lang-python="`assume_role_policy`" pulumi-lang-yaml="`assumeRolePolicy`" pulumi-lang-java="`assumeRolePolicy`">`assume_role_policy`</span> is very similar to but slightly different than a standard IAM policy and cannot use an <span pulumi-lang-nodejs="`aws.iam.Policy`" pulumi-lang-dotnet="`aws.iam.Policy`" pulumi-lang-go="`iam.Policy`" pulumi-lang-python="`iam.Policy`" pulumi-lang-yaml="`aws.iam.Policy`" pulumi-lang-java="`aws.iam.Policy`">`aws.iam.Policy`</span> resource.  However, it _can_ use an <span pulumi-lang-nodejs="`aws.iam.getPolicyDocument`" pulumi-lang-dotnet="`aws.iam.getPolicyDocument`" pulumi-lang-go="`iam.getPolicyDocument`" pulumi-lang-python="`iam_get_policy_document`" pulumi-lang-yaml="`aws.iam.getPolicyDocument`" pulumi-lang-java="`aws.iam.getPolicyDocument`">`aws.iam.getPolicyDocument`</span> data source. See the example above of how this works.
+	//
+	// The following arguments are optional:
+	AssumeRolePolicy interface{} `pulumi:"assumeRolePolicy"`
+	// Description of the role.
+	Description *string `pulumi:"description"`
+	// Whether to force detaching any policies the role has before destroying it. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+	ForceDetachPolicies *bool `pulumi:"forceDetachPolicies"`
+	// Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Pulumi will not manage any inline policies in this resource. Configuring one empty block (i.e., <span pulumi-lang-nodejs="`inlinePolicy " pulumi-lang-dotnet="`InlinePolicy " pulumi-lang-go="`inlinePolicy " pulumi-lang-python="`inline_policy " pulumi-lang-yaml="`inlinePolicy " pulumi-lang-java="`inlinePolicy ">`inline_policy </span>{}`) will cause Pulumi to remove _all_ inline policies added out of band on <span pulumi-lang-nodejs="`apply`" pulumi-lang-dotnet="`Apply`" pulumi-lang-go="`apply`" pulumi-lang-python="`apply`" pulumi-lang-yaml="`apply`" pulumi-lang-java="`apply`">`apply`</span>.
+	InlinePolicies []iam.RoleInlinePolicy `pulumi:"inlinePolicies"`
+	// Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Pulumi will ignore policy attachments to this resource. When configured, Pulumi will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., <span pulumi-lang-nodejs="`managedPolicyArns " pulumi-lang-dotnet="`ManagedPolicyArns " pulumi-lang-go="`managedPolicyArns " pulumi-lang-python="`managed_policy_arns " pulumi-lang-yaml="`managedPolicyArns " pulumi-lang-java="`managedPolicyArns ">`managed_policy_arns </span>= []`) will cause Pulumi to remove _all_ managed policy attachments.
+	ManagedPolicyArns []string `pulumi:"managedPolicyArns"`
+	// Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.
+	MaxSessionDuration *int `pulumi:"maxSessionDuration"`
+	// Friendly name of the role. If omitted, the provider will assign a random, unique name. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+	Name *string `pulumi:"name"`
+	// Creates a unique friendly name beginning with the specified prefix. Conflicts with <span pulumi-lang-nodejs="`name`" pulumi-lang-dotnet="`Name`" pulumi-lang-go="`name`" pulumi-lang-python="`name`" pulumi-lang-yaml="`name`" pulumi-lang-java="`name`">`name`</span>.
+	NamePrefix *string `pulumi:"namePrefix"`
+	// Path to the role. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+	Path *string `pulumi:"path"`
+	// ARN of the policy that is used to set the permissions boundary for the role.
+	PermissionsBoundary *string `pulumi:"permissionsBoundary"`
+	// Key-value mapping of tags for the IAM role. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags map[string]string `pulumi:"tags"`
+}
+
+// RoleOverridesInput is an input type that accepts RoleOverridesArgs and RoleOverridesOutput values.
+// You can construct a concrete instance of `RoleOverridesInput` via:
+//
+//	RoleOverridesArgs{...}
+type RoleOverridesInput interface {
+	pulumi.Input
+
+	ToRoleOverridesOutput() RoleOverridesOutput
+	ToRoleOverridesOutputWithContext(context.Context) RoleOverridesOutput
+}
+
+type RoleOverridesArgs struct {
+	// Policy that grants an entity permission to assume the role.
+	//
+	// > **NOTE:** The <span pulumi-lang-nodejs="`assumeRolePolicy`" pulumi-lang-dotnet="`AssumeRolePolicy`" pulumi-lang-go="`assumeRolePolicy`" pulumi-lang-python="`assume_role_policy`" pulumi-lang-yaml="`assumeRolePolicy`" pulumi-lang-java="`assumeRolePolicy`">`assume_role_policy`</span> is very similar to but slightly different than a standard IAM policy and cannot use an <span pulumi-lang-nodejs="`aws.iam.Policy`" pulumi-lang-dotnet="`aws.iam.Policy`" pulumi-lang-go="`iam.Policy`" pulumi-lang-python="`iam.Policy`" pulumi-lang-yaml="`aws.iam.Policy`" pulumi-lang-java="`aws.iam.Policy`">`aws.iam.Policy`</span> resource.  However, it _can_ use an <span pulumi-lang-nodejs="`aws.iam.getPolicyDocument`" pulumi-lang-dotnet="`aws.iam.getPolicyDocument`" pulumi-lang-go="`iam.getPolicyDocument`" pulumi-lang-python="`iam_get_policy_document`" pulumi-lang-yaml="`aws.iam.getPolicyDocument`" pulumi-lang-java="`aws.iam.getPolicyDocument`">`aws.iam.getPolicyDocument`</span> data source. See the example above of how this works.
+	//
+	// The following arguments are optional:
+	AssumeRolePolicy pulumi.Input `pulumi:"assumeRolePolicy"`
+	// Description of the role.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Whether to force detaching any policies the role has before destroying it. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+	ForceDetachPolicies pulumi.BoolPtrInput `pulumi:"forceDetachPolicies"`
+	// Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Pulumi will not manage any inline policies in this resource. Configuring one empty block (i.e., <span pulumi-lang-nodejs="`inlinePolicy " pulumi-lang-dotnet="`InlinePolicy " pulumi-lang-go="`inlinePolicy " pulumi-lang-python="`inline_policy " pulumi-lang-yaml="`inlinePolicy " pulumi-lang-java="`inlinePolicy ">`inline_policy </span>{}`) will cause Pulumi to remove _all_ inline policies added out of band on <span pulumi-lang-nodejs="`apply`" pulumi-lang-dotnet="`Apply`" pulumi-lang-go="`apply`" pulumi-lang-python="`apply`" pulumi-lang-yaml="`apply`" pulumi-lang-java="`apply`">`apply`</span>.
+	InlinePolicies iam.RoleInlinePolicyArrayInput `pulumi:"inlinePolicies"`
+	// Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Pulumi will ignore policy attachments to this resource. When configured, Pulumi will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., <span pulumi-lang-nodejs="`managedPolicyArns " pulumi-lang-dotnet="`ManagedPolicyArns " pulumi-lang-go="`managedPolicyArns " pulumi-lang-python="`managed_policy_arns " pulumi-lang-yaml="`managedPolicyArns " pulumi-lang-java="`managedPolicyArns ">`managed_policy_arns </span>= []`) will cause Pulumi to remove _all_ managed policy attachments.
+	ManagedPolicyArns pulumi.StringArrayInput `pulumi:"managedPolicyArns"`
+	// Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.
+	MaxSessionDuration pulumi.IntPtrInput `pulumi:"maxSessionDuration"`
+	// Friendly name of the role. If omitted, the provider will assign a random, unique name. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Creates a unique friendly name beginning with the specified prefix. Conflicts with <span pulumi-lang-nodejs="`name`" pulumi-lang-dotnet="`Name`" pulumi-lang-go="`name`" pulumi-lang-python="`name`" pulumi-lang-yaml="`name`" pulumi-lang-java="`name`">`name`</span>.
+	NamePrefix pulumi.StringPtrInput `pulumi:"namePrefix"`
+	// Path to the role. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// ARN of the policy that is used to set the permissions boundary for the role.
+	PermissionsBoundary pulumi.StringPtrInput `pulumi:"permissionsBoundary"`
+	// Key-value mapping of tags for the IAM role. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+}
+
+func (RoleOverridesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleOverrides)(nil)).Elem()
+}
+
+func (i RoleOverridesArgs) ToRoleOverridesOutput() RoleOverridesOutput {
+	return i.ToRoleOverridesOutputWithContext(context.Background())
+}
+
+func (i RoleOverridesArgs) ToRoleOverridesOutputWithContext(ctx context.Context) RoleOverridesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleOverridesOutput)
+}
+
+func (i RoleOverridesArgs) ToRoleOverridesPtrOutput() RoleOverridesPtrOutput {
+	return i.ToRoleOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i RoleOverridesArgs) ToRoleOverridesPtrOutputWithContext(ctx context.Context) RoleOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleOverridesOutput).ToRoleOverridesPtrOutputWithContext(ctx)
+}
+
+// RoleOverridesPtrInput is an input type that accepts RoleOverridesArgs, RoleOverridesPtr and RoleOverridesPtrOutput values.
+// You can construct a concrete instance of `RoleOverridesPtrInput` via:
+//
+//	        RoleOverridesArgs{...}
+//
+//	or:
+//
+//	        nil
+type RoleOverridesPtrInput interface {
+	pulumi.Input
+
+	ToRoleOverridesPtrOutput() RoleOverridesPtrOutput
+	ToRoleOverridesPtrOutputWithContext(context.Context) RoleOverridesPtrOutput
+}
+
+type roleOverridesPtrType RoleOverridesArgs
+
+func RoleOverridesPtr(v *RoleOverridesArgs) RoleOverridesPtrInput {
+	return (*roleOverridesPtrType)(v)
+}
+
+func (*roleOverridesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoleOverrides)(nil)).Elem()
+}
+
+func (i *roleOverridesPtrType) ToRoleOverridesPtrOutput() RoleOverridesPtrOutput {
+	return i.ToRoleOverridesPtrOutputWithContext(context.Background())
+}
+
+func (i *roleOverridesPtrType) ToRoleOverridesPtrOutputWithContext(ctx context.Context) RoleOverridesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleOverridesPtrOutput)
+}
+
+type RoleOverridesOutput struct{ *pulumi.OutputState }
+
+func (RoleOverridesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleOverrides)(nil)).Elem()
+}
+
+func (o RoleOverridesOutput) ToRoleOverridesOutput() RoleOverridesOutput {
+	return o
+}
+
+func (o RoleOverridesOutput) ToRoleOverridesOutputWithContext(ctx context.Context) RoleOverridesOutput {
+	return o
+}
+
+func (o RoleOverridesOutput) ToRoleOverridesPtrOutput() RoleOverridesPtrOutput {
+	return o.ToRoleOverridesPtrOutputWithContext(context.Background())
+}
+
+func (o RoleOverridesOutput) ToRoleOverridesPtrOutputWithContext(ctx context.Context) RoleOverridesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RoleOverrides) *RoleOverrides {
+		return &v
+	}).(RoleOverridesPtrOutput)
+}
+
+// Policy that grants an entity permission to assume the role.
+//
+// > **NOTE:** The <span pulumi-lang-nodejs="`assumeRolePolicy`" pulumi-lang-dotnet="`AssumeRolePolicy`" pulumi-lang-go="`assumeRolePolicy`" pulumi-lang-python="`assume_role_policy`" pulumi-lang-yaml="`assumeRolePolicy`" pulumi-lang-java="`assumeRolePolicy`">`assume_role_policy`</span> is very similar to but slightly different than a standard IAM policy and cannot use an <span pulumi-lang-nodejs="`aws.iam.Policy`" pulumi-lang-dotnet="`aws.iam.Policy`" pulumi-lang-go="`iam.Policy`" pulumi-lang-python="`iam.Policy`" pulumi-lang-yaml="`aws.iam.Policy`" pulumi-lang-java="`aws.iam.Policy`">`aws.iam.Policy`</span> resource.  However, it _can_ use an <span pulumi-lang-nodejs="`aws.iam.getPolicyDocument`" pulumi-lang-dotnet="`aws.iam.getPolicyDocument`" pulumi-lang-go="`iam.getPolicyDocument`" pulumi-lang-python="`iam_get_policy_document`" pulumi-lang-yaml="`aws.iam.getPolicyDocument`" pulumi-lang-java="`aws.iam.getPolicyDocument`">`aws.iam.getPolicyDocument`</span> data source. See the example above of how this works.
+//
+// The following arguments are optional:
+func (o RoleOverridesOutput) AssumeRolePolicy() pulumi.AnyOutput {
+	return o.ApplyT(func(v RoleOverrides) interface{} { return v.AssumeRolePolicy }).(pulumi.AnyOutput)
+}
+
+// Description of the role.
+func (o RoleOverridesOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Whether to force detaching any policies the role has before destroying it. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+func (o RoleOverridesOutput) ForceDetachPolicies() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *bool { return v.ForceDetachPolicies }).(pulumi.BoolPtrOutput)
+}
+
+// Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Pulumi will not manage any inline policies in this resource. Configuring one empty block (i.e., <span pulumi-lang-nodejs="`inlinePolicy " pulumi-lang-dotnet="`InlinePolicy " pulumi-lang-go="`inlinePolicy " pulumi-lang-python="`inline_policy " pulumi-lang-yaml="`inlinePolicy " pulumi-lang-java="`inlinePolicy ">`inline_policy </span>{}`) will cause Pulumi to remove _all_ inline policies added out of band on <span pulumi-lang-nodejs="`apply`" pulumi-lang-dotnet="`Apply`" pulumi-lang-go="`apply`" pulumi-lang-python="`apply`" pulumi-lang-yaml="`apply`" pulumi-lang-java="`apply`">`apply`</span>.
+func (o RoleOverridesOutput) InlinePolicies() iam.RoleInlinePolicyArrayOutput {
+	return o.ApplyT(func(v RoleOverrides) []iam.RoleInlinePolicy { return v.InlinePolicies }).(iam.RoleInlinePolicyArrayOutput)
+}
+
+// Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Pulumi will ignore policy attachments to this resource. When configured, Pulumi will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., <span pulumi-lang-nodejs="`managedPolicyArns " pulumi-lang-dotnet="`ManagedPolicyArns " pulumi-lang-go="`managedPolicyArns " pulumi-lang-python="`managed_policy_arns " pulumi-lang-yaml="`managedPolicyArns " pulumi-lang-java="`managedPolicyArns ">`managed_policy_arns </span>= []`) will cause Pulumi to remove _all_ managed policy attachments.
+func (o RoleOverridesOutput) ManagedPolicyArns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RoleOverrides) []string { return v.ManagedPolicyArns }).(pulumi.StringArrayOutput)
+}
+
+// Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.
+func (o RoleOverridesOutput) MaxSessionDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *int { return v.MaxSessionDuration }).(pulumi.IntPtrOutput)
+}
+
+// Friendly name of the role. If omitted, the provider will assign a random, unique name. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+func (o RoleOverridesOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Creates a unique friendly name beginning with the specified prefix. Conflicts with <span pulumi-lang-nodejs="`name`" pulumi-lang-dotnet="`Name`" pulumi-lang-go="`name`" pulumi-lang-python="`name`" pulumi-lang-yaml="`name`" pulumi-lang-java="`name`">`name`</span>.
+func (o RoleOverridesOutput) NamePrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *string { return v.NamePrefix }).(pulumi.StringPtrOutput)
+}
+
+// Path to the role. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+func (o RoleOverridesOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// ARN of the policy that is used to set the permissions boundary for the role.
+func (o RoleOverridesOutput) PermissionsBoundary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleOverrides) *string { return v.PermissionsBoundary }).(pulumi.StringPtrOutput)
+}
+
+// Key-value mapping of tags for the IAM role. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o RoleOverridesOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v RoleOverrides) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+type RoleOverridesPtrOutput struct{ *pulumi.OutputState }
+
+func (RoleOverridesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RoleOverrides)(nil)).Elem()
+}
+
+func (o RoleOverridesPtrOutput) ToRoleOverridesPtrOutput() RoleOverridesPtrOutput {
+	return o
+}
+
+func (o RoleOverridesPtrOutput) ToRoleOverridesPtrOutputWithContext(ctx context.Context) RoleOverridesPtrOutput {
+	return o
+}
+
+func (o RoleOverridesPtrOutput) Elem() RoleOverridesOutput {
+	return o.ApplyT(func(v *RoleOverrides) RoleOverrides {
+		if v != nil {
+			return *v
+		}
+		var ret RoleOverrides
+		return ret
+	}).(RoleOverridesOutput)
+}
+
+// Policy that grants an entity permission to assume the role.
+//
+// > **NOTE:** The <span pulumi-lang-nodejs="`assumeRolePolicy`" pulumi-lang-dotnet="`AssumeRolePolicy`" pulumi-lang-go="`assumeRolePolicy`" pulumi-lang-python="`assume_role_policy`" pulumi-lang-yaml="`assumeRolePolicy`" pulumi-lang-java="`assumeRolePolicy`">`assume_role_policy`</span> is very similar to but slightly different than a standard IAM policy and cannot use an <span pulumi-lang-nodejs="`aws.iam.Policy`" pulumi-lang-dotnet="`aws.iam.Policy`" pulumi-lang-go="`iam.Policy`" pulumi-lang-python="`iam.Policy`" pulumi-lang-yaml="`aws.iam.Policy`" pulumi-lang-java="`aws.iam.Policy`">`aws.iam.Policy`</span> resource.  However, it _can_ use an <span pulumi-lang-nodejs="`aws.iam.getPolicyDocument`" pulumi-lang-dotnet="`aws.iam.getPolicyDocument`" pulumi-lang-go="`iam.getPolicyDocument`" pulumi-lang-python="`iam_get_policy_document`" pulumi-lang-yaml="`aws.iam.getPolicyDocument`" pulumi-lang-java="`aws.iam.getPolicyDocument`">`aws.iam.getPolicyDocument`</span> data source. See the example above of how this works.
+//
+// The following arguments are optional:
+func (o RoleOverridesPtrOutput) AssumeRolePolicy() pulumi.AnyOutput {
+	return o.ApplyT(func(v *RoleOverrides) interface{} {
+		if v == nil {
+			return nil
+		}
+		return v.AssumeRolePolicy
+	}).(pulumi.AnyOutput)
+}
+
+// Description of the role.
+func (o RoleOverridesPtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to force detaching any policies the role has before destroying it. Defaults to <span pulumi-lang-nodejs="`false`" pulumi-lang-dotnet="`False`" pulumi-lang-go="`false`" pulumi-lang-python="`false`" pulumi-lang-yaml="`false`" pulumi-lang-java="`false`">`false`</span>.
+func (o RoleOverridesPtrOutput) ForceDetachPolicies() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ForceDetachPolicies
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Configuration block defining an exclusive set of IAM inline policies associated with the IAM role. See below. If no blocks are configured, Pulumi will not manage any inline policies in this resource. Configuring one empty block (i.e., <span pulumi-lang-nodejs="`inlinePolicy " pulumi-lang-dotnet="`InlinePolicy " pulumi-lang-go="`inlinePolicy " pulumi-lang-python="`inline_policy " pulumi-lang-yaml="`inlinePolicy " pulumi-lang-java="`inlinePolicy ">`inline_policy </span>{}`) will cause Pulumi to remove _all_ inline policies added out of band on <span pulumi-lang-nodejs="`apply`" pulumi-lang-dotnet="`Apply`" pulumi-lang-go="`apply`" pulumi-lang-python="`apply`" pulumi-lang-yaml="`apply`" pulumi-lang-java="`apply`">`apply`</span>.
+func (o RoleOverridesPtrOutput) InlinePolicies() iam.RoleInlinePolicyArrayOutput {
+	return o.ApplyT(func(v *RoleOverrides) []iam.RoleInlinePolicy {
+		if v == nil {
+			return nil
+		}
+		return v.InlinePolicies
+	}).(iam.RoleInlinePolicyArrayOutput)
+}
+
+// Set of exclusive IAM managed policy ARNs to attach to the IAM role. If this attribute is not configured, Pulumi will ignore policy attachments to this resource. When configured, Pulumi will align the role's managed policy attachments with this set by attaching or detaching managed policies. Configuring an empty set (i.e., <span pulumi-lang-nodejs="`managedPolicyArns " pulumi-lang-dotnet="`ManagedPolicyArns " pulumi-lang-go="`managedPolicyArns " pulumi-lang-python="`managed_policy_arns " pulumi-lang-yaml="`managedPolicyArns " pulumi-lang-java="`managedPolicyArns ">`managed_policy_arns </span>= []`) will cause Pulumi to remove _all_ managed policy attachments.
+func (o RoleOverridesPtrOutput) ManagedPolicyArns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RoleOverrides) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ManagedPolicyArns
+	}).(pulumi.StringArrayOutput)
+}
+
+// Maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default maximum of one hour is applied. This setting can have a value from 1 hour to 12 hours.
+func (o RoleOverridesPtrOutput) MaxSessionDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxSessionDuration
+	}).(pulumi.IntPtrOutput)
+}
+
+// Friendly name of the role. If omitted, the provider will assign a random, unique name. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+func (o RoleOverridesPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Creates a unique friendly name beginning with the specified prefix. Conflicts with <span pulumi-lang-nodejs="`name`" pulumi-lang-dotnet="`Name`" pulumi-lang-go="`name`" pulumi-lang-python="`name`" pulumi-lang-yaml="`name`" pulumi-lang-java="`name`">`name`</span>.
+func (o RoleOverridesPtrOutput) NamePrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NamePrefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to the role. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) for more information.
+func (o RoleOverridesPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// ARN of the policy that is used to set the permissions boundary for the role.
+func (o RoleOverridesPtrOutput) PermissionsBoundary() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RoleOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PermissionsBoundary
+	}).(pulumi.StringPtrOutput)
+}
+
+// Key-value mapping of tags for the IAM role. If configured with a provider <span pulumi-lang-nodejs="`defaultTags`" pulumi-lang-dotnet="`DefaultTags`" pulumi-lang-go="`defaultTags`" pulumi-lang-python="`default_tags`" pulumi-lang-yaml="`defaultTags`" pulumi-lang-java="`defaultTags`">`default_tags`</span> configuration block present, tags with matching keys will overwrite those defined at the provider-level.
+func (o RoleOverridesPtrOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *RoleOverrides) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Tags
+	}).(pulumi.StringMapOutput)
+}
+
+// One inline policy statement. Statements always allow.
+type RoleStatement struct {
+	// IAM actions, e.g. ["s3:GetObject"]. Wildcards ("*", "s3:*", "s3:Get*") are rejected unless justification is set.
+	Actions []string `pulumi:"actions"`
+	// Allows wildcards in this statement and records why. Logged at preview and put in the name of the statement's inline policy, like a grant justification.
+	Justification *string `pulumi:"justification"`
+	// ARNs the actions apply to. Accepts outputs. "*" and ARNs with a wildcard service, region, account or resource name are rejected unless justification is set. Paths under a named resource, like arn:aws:s3:::bucket/*, are fine.
+	Resources []string `pulumi:"resources"`
+}
+
+// RoleStatementInput is an input type that accepts RoleStatementArgs and RoleStatementOutput values.
+// You can construct a concrete instance of `RoleStatementInput` via:
+//
+//	RoleStatementArgs{...}
+type RoleStatementInput interface {
+	pulumi.Input
+
+	ToRoleStatementOutput() RoleStatementOutput
+	ToRoleStatementOutputWithContext(context.Context) RoleStatementOutput
+}
+
+// One inline policy statement. Statements always allow.
+type RoleStatementArgs struct {
+	// IAM actions, e.g. ["s3:GetObject"]. Wildcards ("*", "s3:*", "s3:Get*") are rejected unless justification is set.
+	Actions pulumi.StringArrayInput `pulumi:"actions"`
+	// Allows wildcards in this statement and records why. Logged at preview and put in the name of the statement's inline policy, like a grant justification.
+	Justification pulumi.StringPtrInput `pulumi:"justification"`
+	// ARNs the actions apply to. Accepts outputs. "*" and ARNs with a wildcard service, region, account or resource name are rejected unless justification is set. Paths under a named resource, like arn:aws:s3:::bucket/*, are fine.
+	Resources pulumi.StringArrayInput `pulumi:"resources"`
+}
+
+func (RoleStatementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleStatement)(nil)).Elem()
+}
+
+func (i RoleStatementArgs) ToRoleStatementOutput() RoleStatementOutput {
+	return i.ToRoleStatementOutputWithContext(context.Background())
+}
+
+func (i RoleStatementArgs) ToRoleStatementOutputWithContext(ctx context.Context) RoleStatementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleStatementOutput)
+}
+
+// RoleStatementArrayInput is an input type that accepts RoleStatementArray and RoleStatementArrayOutput values.
+// You can construct a concrete instance of `RoleStatementArrayInput` via:
+//
+//	RoleStatementArray{ RoleStatementArgs{...} }
+type RoleStatementArrayInput interface {
+	pulumi.Input
+
+	ToRoleStatementArrayOutput() RoleStatementArrayOutput
+	ToRoleStatementArrayOutputWithContext(context.Context) RoleStatementArrayOutput
+}
+
+type RoleStatementArray []RoleStatementInput
+
+func (RoleStatementArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RoleStatement)(nil)).Elem()
+}
+
+func (i RoleStatementArray) ToRoleStatementArrayOutput() RoleStatementArrayOutput {
+	return i.ToRoleStatementArrayOutputWithContext(context.Background())
+}
+
+func (i RoleStatementArray) ToRoleStatementArrayOutputWithContext(ctx context.Context) RoleStatementArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleStatementArrayOutput)
+}
+
+// One inline policy statement. Statements always allow.
+type RoleStatementOutput struct{ *pulumi.OutputState }
+
+func (RoleStatementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleStatement)(nil)).Elem()
+}
+
+func (o RoleStatementOutput) ToRoleStatementOutput() RoleStatementOutput {
+	return o
+}
+
+func (o RoleStatementOutput) ToRoleStatementOutputWithContext(ctx context.Context) RoleStatementOutput {
+	return o
+}
+
+// IAM actions, e.g. ["s3:GetObject"]. Wildcards ("*", "s3:*", "s3:Get*") are rejected unless justification is set.
+func (o RoleStatementOutput) Actions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RoleStatement) []string { return v.Actions }).(pulumi.StringArrayOutput)
+}
+
+// Allows wildcards in this statement and records why. Logged at preview and put in the name of the statement's inline policy, like a grant justification.
+func (o RoleStatementOutput) Justification() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleStatement) *string { return v.Justification }).(pulumi.StringPtrOutput)
+}
+
+// ARNs the actions apply to. Accepts outputs. "*" and ARNs with a wildcard service, region, account or resource name are rejected unless justification is set. Paths under a named resource, like arn:aws:s3:::bucket/*, are fine.
+func (o RoleStatementOutput) Resources() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RoleStatement) []string { return v.Resources }).(pulumi.StringArrayOutput)
+}
+
+type RoleStatementArrayOutput struct{ *pulumi.OutputState }
+
+func (RoleStatementArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RoleStatement)(nil)).Elem()
+}
+
+func (o RoleStatementArrayOutput) ToRoleStatementArrayOutput() RoleStatementArrayOutput {
+	return o
+}
+
+func (o RoleStatementArrayOutput) ToRoleStatementArrayOutputWithContext(ctx context.Context) RoleStatementArrayOutput {
+	return o
+}
+
+func (o RoleStatementArrayOutput) Index(i pulumi.IntInput) RoleStatementOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RoleStatement {
+		return vs[0].([]RoleStatement)[vs[1].(int)]
+	}).(RoleStatementOutput)
+}
+
+// Who may assume the role.
+type RoleTrustArgs struct {
+	// Require callers to pass this sts:ExternalId. Use it when a third party assumes the role from its own account.
+	ExternalId *string `pulumi:"externalId"`
+	// AWS account IDs or IAM role/user ARNs, e.g. "123456789012" or "arn:aws:iam::123456789012:role/ci". Principals with a wildcard are rejected.
+	Principals []string `pulumi:"principals"`
+	// AWS service principals, e.g. "lambda.amazonaws.com".
+	Services []string `pulumi:"services"`
+}
+
+// RoleTrustArgsInput is an input type that accepts RoleTrustArgsArgs and RoleTrustArgsOutput values.
+// You can construct a concrete instance of `RoleTrustArgsInput` via:
+//
+//	RoleTrustArgsArgs{...}
+type RoleTrustArgsInput interface {
+	pulumi.Input
+
+	ToRoleTrustArgsOutput() RoleTrustArgsOutput
+	ToRoleTrustArgsOutputWithContext(context.Context) RoleTrustArgsOutput
+}
+
+// Who may assume the role.
+type RoleTrustArgsArgs struct {
+	// Require callers to pass this sts:ExternalId. Use it when a third party assumes the role from its own account.
+	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
+	// AWS account IDs or IAM role/user ARNs, e.g. "123456789012" or "arn:aws:iam::123456789012:role/ci". Principals with a wildcard are rejected.
+	Principals pulumi.StringArrayInput `pulumi:"principals"`
+	// AWS service principals, e.g. "lambda.amazonaws.com".
+	Services pulumi.StringArrayInput `pulumi:"services"`
+}
+
+func (RoleTrustArgsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleTrustArgs)(nil)).Elem()
+}
+
+func (i RoleTrustArgsArgs) ToRoleTrustArgsOutput() RoleTrustArgsOutput {
+	return i.ToRoleTrustArgsOutputWithContext(context.Background())
+}
+
+func (i RoleTrustArgsArgs) ToRoleTrustArgsOutputWithContext(ctx context.Context) RoleTrustArgsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RoleTrustArgsOutput)
+}
+
+// Who may assume the role.
+type RoleTrustArgsOutput struct{ *pulumi.OutputState }
+
+func (RoleTrustArgsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RoleTrustArgs)(nil)).Elem()
+}
+
+func (o RoleTrustArgsOutput) ToRoleTrustArgsOutput() RoleTrustArgsOutput {
+	return o
+}
+
+func (o RoleTrustArgsOutput) ToRoleTrustArgsOutputWithContext(ctx context.Context) RoleTrustArgsOutput {
+	return o
+}
+
+// Require callers to pass this sts:ExternalId. Use it when a third party assumes the role from its own account.
+func (o RoleTrustArgsOutput) ExternalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RoleTrustArgs) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
+}
+
+// AWS account IDs or IAM role/user ARNs, e.g. "123456789012" or "arn:aws:iam::123456789012:role/ci". Principals with a wildcard are rejected.
+func (o RoleTrustArgsOutput) Principals() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RoleTrustArgs) []string { return v.Principals }).(pulumi.StringArrayOutput)
+}
+
+// AWS service principals, e.g. "lambda.amazonaws.com".
+func (o RoleTrustArgsOutput) Services() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RoleTrustArgs) []string { return v.Services }).(pulumi.StringArrayOutput)
 }
 
 // SiteDnsArgs controls where the site's DNS records are created. Only used when domain is set. Set at most one of route53, cloudflare or manual. Without any, Anvil uses Route53 when it finds a matching public hosted zone and falls back to manual otherwise. An existing record for a name the site needs fails the deploy; Anvil never overwrites it.
@@ -19029,6 +21714,13 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpApiStepFunctionsConsumerPtrInput)(nil)).Elem(), HttpApiStepFunctionsConsumerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpApiThrottlingInput)(nil)).Elem(), HttpApiThrottlingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HttpApiThrottlingPtrInput)(nil)).Elem(), HttpApiThrottlingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceHatchArgsInput)(nil)).Elem(), InstanceHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceHatchArgsPtrInput)(nil)).Elem(), InstanceHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceOverridesInput)(nil)).Elem(), InstanceOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceOverridesPtrInput)(nil)).Elem(), InstanceOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceVpcArgsInput)(nil)).Elem(), InstanceVpcArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceVpcCidrArgsInput)(nil)).Elem(), InstanceVpcCidrArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceVpcCidrArgsArrayInput)(nil)).Elem(), InstanceVpcCidrArgsArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KinesisConsumerArgsInput)(nil)).Elem(), KinesisConsumerArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KinesisConsumerArgsArrayInput)(nil)).Elem(), KinesisConsumerArgsArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*KinesisConsumerFilterArgsInput)(nil)).Elem(), KinesisConsumerFilterArgsArgs{})
@@ -19050,6 +21742,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LambdaVpcArgsPtrInput)(nil)).Elem(), LambdaVpcArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LambdaVpcCidrArgsInput)(nil)).Elem(), LambdaVpcCidrArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LambdaVpcCidrArgsArrayInput)(nil)).Elem(), LambdaVpcCidrArgsArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkInterfaceAttachmentHatchInput)(nil)).Elem(), NetworkInterfaceAttachmentHatchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkInterfaceAttachmentHatchPtrInput)(nil)).Elem(), NetworkInterfaceAttachmentHatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PABHatchInput)(nil)).Elem(), PABHatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PABHatchPtrInput)(nil)).Elem(), PABHatchArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueConsumerArgsInput)(nil)).Elem(), QueueConsumerArgsArgs{})
@@ -19062,6 +21756,17 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueLambdaConsumerArgsPtrInput)(nil)).Elem(), QueueLambdaConsumerArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueOverridesInput)(nil)).Elem(), QueueOverridesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueOverridesPtrInput)(nil)).Elem(), QueueOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepositoryHatchArgsInput)(nil)).Elem(), RepositoryHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepositoryHatchArgsPtrInput)(nil)).Elem(), RepositoryHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepositoryOverridesInput)(nil)).Elem(), RepositoryOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RepositoryOverridesPtrInput)(nil)).Elem(), RepositoryOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleHatchArgsInput)(nil)).Elem(), RoleHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleHatchArgsPtrInput)(nil)).Elem(), RoleHatchArgsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleOverridesInput)(nil)).Elem(), RoleOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleOverridesPtrInput)(nil)).Elem(), RoleOverridesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleStatementInput)(nil)).Elem(), RoleStatementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleStatementArrayInput)(nil)).Elem(), RoleStatementArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RoleTrustArgsInput)(nil)).Elem(), RoleTrustArgsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteDnsInput)(nil)).Elem(), SiteDnsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteDnsPtrInput)(nil)).Elem(), SiteDnsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteDnsCloudflareInput)(nil)).Elem(), SiteDnsCloudflareArgs{})
@@ -19218,6 +21923,13 @@ func init() {
 	pulumi.RegisterOutputType(HttpApiStepFunctionsConsumerPtrOutput{})
 	pulumi.RegisterOutputType(HttpApiThrottlingOutput{})
 	pulumi.RegisterOutputType(HttpApiThrottlingPtrOutput{})
+	pulumi.RegisterOutputType(InstanceHatchArgsOutput{})
+	pulumi.RegisterOutputType(InstanceHatchArgsPtrOutput{})
+	pulumi.RegisterOutputType(InstanceOverridesOutput{})
+	pulumi.RegisterOutputType(InstanceOverridesPtrOutput{})
+	pulumi.RegisterOutputType(InstanceVpcArgsOutput{})
+	pulumi.RegisterOutputType(InstanceVpcCidrArgsOutput{})
+	pulumi.RegisterOutputType(InstanceVpcCidrArgsArrayOutput{})
 	pulumi.RegisterOutputType(KinesisConsumerArgsOutput{})
 	pulumi.RegisterOutputType(KinesisConsumerArgsArrayOutput{})
 	pulumi.RegisterOutputType(KinesisConsumerFilterArgsOutput{})
@@ -19239,6 +21951,8 @@ func init() {
 	pulumi.RegisterOutputType(LambdaVpcArgsPtrOutput{})
 	pulumi.RegisterOutputType(LambdaVpcCidrArgsOutput{})
 	pulumi.RegisterOutputType(LambdaVpcCidrArgsArrayOutput{})
+	pulumi.RegisterOutputType(NetworkInterfaceAttachmentHatchOutput{})
+	pulumi.RegisterOutputType(NetworkInterfaceAttachmentHatchPtrOutput{})
 	pulumi.RegisterOutputType(PABHatchOutput{})
 	pulumi.RegisterOutputType(PABHatchPtrOutput{})
 	pulumi.RegisterOutputType(QueueConsumerArgsOutput{})
@@ -19251,6 +21965,17 @@ func init() {
 	pulumi.RegisterOutputType(QueueLambdaConsumerArgsPtrOutput{})
 	pulumi.RegisterOutputType(QueueOverridesOutput{})
 	pulumi.RegisterOutputType(QueueOverridesPtrOutput{})
+	pulumi.RegisterOutputType(RepositoryHatchArgsOutput{})
+	pulumi.RegisterOutputType(RepositoryHatchArgsPtrOutput{})
+	pulumi.RegisterOutputType(RepositoryOverridesOutput{})
+	pulumi.RegisterOutputType(RepositoryOverridesPtrOutput{})
+	pulumi.RegisterOutputType(RoleHatchArgsOutput{})
+	pulumi.RegisterOutputType(RoleHatchArgsPtrOutput{})
+	pulumi.RegisterOutputType(RoleOverridesOutput{})
+	pulumi.RegisterOutputType(RoleOverridesPtrOutput{})
+	pulumi.RegisterOutputType(RoleStatementOutput{})
+	pulumi.RegisterOutputType(RoleStatementArrayOutput{})
+	pulumi.RegisterOutputType(RoleTrustArgsOutput{})
 	pulumi.RegisterOutputType(SiteDnsOutput{})
 	pulumi.RegisterOutputType(SiteDnsPtrOutput{})
 	pulumi.RegisterOutputType(SiteDnsCloudflareOutput{})
