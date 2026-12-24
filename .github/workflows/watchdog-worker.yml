@@ -1,0 +1,36 @@
+# Added by PR Watchdog (Settings, Repositories, Set up). PR Watchdog starts this workflow to have a worker fix a pull
+# request's branch. The run reads the repository and uploads artifacts; it cannot push, comment or merge. Watchdog
+# checks the worker's commits and pushes them itself.
+name: Watchdog worker
+run-name: watchdog ${{ inputs.run_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Watchdog's own id for this run
+        required: true
+        type: string
+      brief:
+        description: The brief, as JSON
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  worker:
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      pull-requests: read
+      packages: read
+    uses: ZebMuller/pr-watchdog/.github/workflows/worker.yml@main
+    with:
+      run_id: ${{ inputs.run_id }}
+      brief: ${{ inputs.brief }}
+    secrets:
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+      compatible-token: ${{ secrets.WATCHDOG_COMPATIBLE_TOKEN }}
